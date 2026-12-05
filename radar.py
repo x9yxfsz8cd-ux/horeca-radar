@@ -138,6 +138,28 @@ ADRES = re.compile(r"([A-Z\'][\w\'.-]*(?:\s+[\w\'.-]+){0,5}?\s+\d+[A-Za-z]?(?:\s
                    r"\s*,?\s*(\d{4}\s?[A-Z]{2})?\s*,?\s*(?:te\s+|in\s+)?(Utrecht|Vleuten|De Meern|Haarzuilens)\b")
 
 
+MIN = re.compile(r"verlag|verwijder|vervall|beperk|niet meer|schrapp|uitsluit|kleiner|minder|verbied|verbod|afbouw", re.I)
+PLUS = re.compile(r"toevoeg|mogelijk maken|maakt mogelijk|toegestaan|toestaan|realiser|vestigen|ruimte voor|uitbreid|vergrot|nieuwe horeca|plint", re.I)
+
+
+def plan_richting(url):
+    """Lees het besluit en kijk wat er rond 'horeca' staat: 'minder', 'meer' of 'genoemd'."""
+    try:
+        t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", get(url, tijd=40))))
+    except Exception:
+        return "genoemd", ""
+    plus = minus = 0
+    zin = ""
+    for m in re.finditer(r"horeca", t, re.I):
+        stuk = t[max(0, m.start() - 160):m.end() + 160]
+        a, b = len(MIN.findall(stuk)), len(PLUS.findall(stuk))
+        minus += a; plus += b
+        if not zin and (a or b):
+            zin = re.sub(r"^\S*\s", "", stuk).strip()
+    r = "minder" if minus > plus else ("meer" if plus > minus else "genoemd")
+    return r, zin[:260]
+
+
 def adres_uit_titel(t):
     """'Dorpsstraat 14, 3451BK Vleuten' -> 'Dorpsstraat 14 3451BK Vleuten'. Neemt de laatste adresachtige match."""
     ms = list(ADRES.finditer(t))
@@ -257,12 +279,16 @@ def main():
             log("  geen plek voor:", b["titel"][:90])
             continue
         fase, zaak = soort_bekendmaking(b["titel"])
+        richting, zin = ("", "")
         if b["plan"]:
             fase = "plan"
+            richting, zin = plan_richting(b["url"])
         key = "zaak:" + (zaak or b["id"])
         oud = st["items"].get(key) or {}
         st["items"][key] = {"bron": "Gemeenteblad", "titel": b["titel"], "adres": g[2], "buurt": g[3], "lat": g[0], "lon": g[1],
                             "fase": fase, "datum": b["datum"], "url": b["url"], "eerst": oud.get("eerst", b["datum"])}
+        if richting:
+            st["items"][key].update(richting=richting, uitleg=zin)
 
     try:
         oz = oozo_nieuw(st["gezien"], st["kvk_wacht"])

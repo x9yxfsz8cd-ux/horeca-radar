@@ -142,6 +142,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <script>
 const COL={aanvraag:"--aan",verleend:"--ok",ingeschreven:"--kvk",plan:"--plan",geweigerd:"--no"};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const lbl=i=>i.fase==="plan"?({minder:"Plan · minder horeca",meer:"Plan · horeca erbij"}[i.richting]||"Plan · horeca genoemd"):(LBL[i.fase]||i.fase);
 const LBL={aanvraag:"Aangevraagd",verleend:"Verleend",ingeschreven:"Nieuw bij KvK",plan:"Plan met horeca",geweigerd:"Geweigerd"};
 function glyph(f){const c=`var(${COL[f]||"--plek"})`;
   if(f==="aanvraag")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><circle cx="8" cy="8" r="2.4" fill="${c}"/></svg>`;
@@ -193,7 +194,7 @@ function render(){
   rv.textContent=S.r.toFixed(1).replace(".",",")+" km";r.value=S.r;r.style.setProperty("--p",((S.r-.5)/7.5*100)+"%");
   if(S.v==="nieuw"){
     const groups=[["Loopt nog",its.filter(i=>i.fase==="aanvraag")],["Plannen met horeca",its.filter(i=>i.fase==="plan")],["Nieuw bij de KvK",its.filter(i=>i.fase==="ingeschreven")],["Afgerond",its.filter(i=>i.fase==="verleend"||i.fase==="geweigerd")]].filter(g=>g[1].length);
-    list.innerHTML=groups.map(([t,a])=>`<div class="grp"><span>${t}</span><span class="num">${a.length}</span></div>`+a.map(i=>`<button class="it" data-i="${D.items.indexOf(i)}" aria-current="${sel===i}">${glyph(i.fase)}<span><b>${esc(kort(i.titel))}</b><small>${esc(String(i.adres||"").replace(/,\s*\d{4}\s?[A-Z]{2}\s*Utrecht$/,""))}${i.buurt?" · "+esc(i.buurt):""}</small></span><time class="num">${fd(i.datum)}</time></button>`).join("")).join("")||`<div class="empty">Niets in dit gebied. Maak de cirkel groter of sleep de stip.</div>`;
+    list.innerHTML=groups.map(([t,a])=>`<div class="grp"><span>${t}</span><span class="num">${a.length}</span></div>`+a.map(i=>`<button class="it" data-i="${D.items.indexOf(i)}" aria-current="${sel===i}">${glyph(i.fase)}<span><b>${esc(kort(i.titel))}</b><small>${i.fase==="plan"?esc(lbl(i).replace("Plan · ",""))+" · ":""}${esc(String(i.adres||"").replace(/,\s*\d{4}\s?[A-Z]{2}\s*Utrecht$/,""))}${i.buurt?" · "+esc(i.buurt):""}</small></span><time class="num">${fd(i.datum)}</time></button>`).join("")).join("")||`<div class="empty">Niets in dit gebied. Maak de cirkel groter of sleep de stip.</div>`;
   }else{
     const by={};for(const p of pl){const k=SOORT[p.s]||p.s;(by[k]=by[k]||[]).push(p)}
     list.innerHTML=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<div class="grp"><span>${esc(k)}</span><span class="num">${a.length}</span></div>`+a.sort((x,y)=>x.n.localeCompare(y.n,"nl")).map(p=>`<button class="it" data-p="${D.plekken.indexOf(p)}">${glyph()}<span><b>${esc(p.n)}</b><small>${esc(p.a||"")}</small></span><time></time></button>`).join("")).join("");
@@ -204,9 +205,9 @@ function render(){
 function fly(lon,lat,z){map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),z),offset:innerWidth>760?[186,0]:[0,-20],duration:700})}
 const X=`<button class="x" id="cx" aria-label="Sluiten"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
 function showItem(i){sel=i;insp.hidden=false;
-  insp.innerHTML=X+`<span class="badge">${glyph(i.fase)}${LBL[i.fase]||esc(i.fase)}</span><h2>${esc(kort(i.titel))}</h2>
+  insp.innerHTML=X+`<span class="badge">${glyph(i.fase)}${esc(lbl(i))}</span><h2>${esc(kort(i.titel))}</h2>
   <dl class="meta"><dt>${i.fase==="plan"?"Plek":"Adres"}</dt><dd>${esc(i.adres)}${i.fase==="plan"?" <span style=\"color:var(--ink3)\">(plangebied, bij benadering)</span>":""}</dd>${i.buurt?`<dt>Buurt</dt><dd>${esc(i.buurt)}</dd>`:""}<dt>Datum</dt><dd>${fy(i.datum)}</dd><dt>Bron</dt><dd>${esc(i.bron)}</dd></dl>
-  <div class="raw">${esc(i.titel)}</div>${/^https:\/\//.test(i.url)?`<a class="go" href="${esc(i.url)}" target="_blank" rel="noopener"><span>${String(i.bron).startsWith("KvK")?"Bekijk inschrijving":"Lees de bekendmaking"}</span><span>↗</span></a>`:""}`;
+  <div class="raw">${i.uitleg?"<b style=\"color:var(--ink2);font-weight:500\">Wat er over horeca staat:</b> …"+esc(i.uitleg)+"…":esc(i.titel)}</div>${/^https:\/\//.test(i.url)?`<a class="go" href="${esc(i.url)}" target="_blank" rel="noopener"><span>${String(i.bron).startsWith("KvK")?"Bekijk inschrijving":"Lees de bekendmaking"}</span><span>↗</span></a>`:""}`;
   fly(i.lon,i.lat,15.5);render()}
 function showPlek(p){insp.hidden=false;
   insp.innerHTML=X+`<span class="badge">${glyph()}${esc(SOORT[p.s]||p.s)}</span><h2>${esc(p.n)}</h2><dl class="meta">${p.a?`<dt>Adres</dt><dd>${esc(p.a)}</dd>`:""}<dt>Bron</dt><dd>OpenStreetMap</dd></dl>
