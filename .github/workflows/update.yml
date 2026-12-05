@@ -1,0 +1,24 @@
+name: Data bijwerken
+on:
+  schedule:
+    - cron: "15 6 * * *"   # dagelijks rond 07:15 Nederlandse tijd
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python radar.py
+      - name: Committen als er iets veranderd is
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json docs/data.json
+          git diff --cached --quiet || (git commit -m "Data $(date -u +%F)" && git push)

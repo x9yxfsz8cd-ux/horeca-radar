@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Horeca-radar Utrecht</title>
+<meta name="description" content="Nieuwe horeca, koffie, bakkers, slijterijen en vergunningsaanvragen in Utrecht, in een cirkel die je zelf kiest.">
+<meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+/* Map-first, calm. One floating inspector column; hairlines instead of boxes; status as small tinted glyphs. */
+:root{
+  --bg:#F6F5F2;--glass:rgba(252,251,249,.78);--solid:#FCFBF9;--ink:#17171A;--ink2:#5D5D66;--ink3:#9A9AA3;--line:rgba(23,23,26,.08);--hover:rgba(23,23,26,.04);
+  --accent:#3F5BF6;--aan:#E8871E;--ok:#2E9E6A;--kvk:#7C5CE0;--no:#D9463B;--plek:#B5B3AC;
+  --sh:0 1px 0 rgba(255,255,255,.6) inset,0 24px 60px -20px rgba(20,20,30,.22),0 2px 6px rgba(20,20,30,.06);
+  --f:"Geist",ui-sans-serif,-apple-system,system-ui,sans-serif;--m:"Geist Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0E0E10;--glass:rgba(22,22,26,.74);--solid:#16161A;--ink:#EDEDF0;--ink2:#A1A1AA;--ink3:#6B6B74;--line:rgba(255,255,255,.08);--hover:rgba(255,255,255,.04);--accent:#7B8CFF;--plek:#55555E;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 24px 60px -20px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.45 var(--f);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow:hidden;letter-spacing:-.005em}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+#map{position:absolute;inset:0}
+.num{font-family:var(--m);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pane{position:absolute;z-index:5;left:14px;top:14px;bottom:14px;width:372px;max-width:calc(100% - 28px);background:var(--glass);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.top{padding:16px 18px 14px;display:flex;align-items:center;gap:10px}
+.mark{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center;flex:none}
+.mark i{width:8px;height:8px;border-radius:50%;background:var(--aan);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,135,30,.55)}80%,100%{box-shadow:0 0 0 7px rgba(232,135,30,0)}}
+.top h1{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.live{margin-left:auto;font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi{padding:12px 18px}.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi b{display:block;font:500 22px/1 var(--m);letter-spacing:-.04em}
+.kpi span{display:block;margin-top:6px;font-size:11.5px;color:var(--ink3)}
+.area{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink3);margin-bottom:8px}
+.lab b{font:500 13px var(--m);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,27%),var(--line) var(--p,27%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--solid);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:-6.5px}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--solid);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12px;padding:5px 10px;border-radius:999px;color:var(--ink2);border:1px solid var(--line);transition:.15s}
+.chip:hover{background:var(--hover)}.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--solid)}
+.tabs{display:flex;gap:18px;padding:12px 18px 0;border-bottom:1px solid var(--line)}
+.tab{padding:0 0 10px;font-size:13px;color:var(--ink3);border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tab .c{font:500 11px var(--m);color:var(--ink3);margin-left:5px}
+.list{overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
+.grp{padding:14px 18px 6px;font-size:11.5px;color:var(--ink3);display:flex;justify-content:space-between}
+.it{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;padding:10px 18px;transition:background .12s}
+.it:hover,.it[aria-current=true]{background:var(--hover)}
+.st{width:16px;height:16px;margin-top:2px}
+.it b{display:block;font-weight:500;font-size:13.5px;line-height:1.35}
+.it small{display:block;color:var(--ink3);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it time{font:12px var(--m);color:var(--ink3);white-space:nowrap;margin-top:1px}
+.empty{padding:28px 18px;color:var(--ink3)}
+.foot{padding:10px 18px;font-size:11px;color:var(--ink3);border-top:1px solid var(--line)}
+.foot a{color:inherit}
+.insp{position:absolute;z-index:6;right:14px;top:14px;width:340px;max-width:calc(100% - 28px);background:var(--glass);backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);padding:18px;animation:in .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.insp h2{margin:10px 0 6px;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.02em;padding-right:24px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px;margin:12px 0 0}
+.meta dt{color:var(--ink3)}.meta dd{margin:0;color:var(--ink2)}
+.raw{margin-top:12px;font-size:12px;color:var(--ink3);line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;text-decoration:none}
+.x{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--ink3)}
+.x:hover{background:var(--hover)}
+.maplibregl-ctrl-group{border-radius:12px!important;box-shadow:var(--sh)!important;background:var(--glass)!important;backdrop-filter:blur(20px)}
+.maplibregl-ctrl-group button{background-color:transparent!important}
+.maplibregl-ctrl-attrib{font-size:10px;background:var(--glass)!important;color:var(--ink3)}
+.maplibregl-ctrl-attrib a{color:var(--ink3)!important}
+.handle{display:none}
+@media (max-width:760px){
+ .pane{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;height:48%;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
+ .pane.big{height:88%}
+ .handle{display:block;width:36px;height:4px;border-radius:4px;background:var(--ink3);opacity:.5;margin:8px auto 0}
+ .insp{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));width:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Kaart van Utrecht"></div>
+<section class="pane" id="pane">
+  <button class="handle" id="handle" aria-label="Paneel groter of kleiner"></button>
+  <header class="top"><span class="mark" aria-hidden="true"><i></i></span><h1>Horeca-radar</h1><span class="live" id="live">Utrecht</span></header>
+  <div class="kpis"><div class="kpi"><b class="num" id="kA">0</b><span>Lopende aanvragen</span></div><div class="kpi"><b class="num" id="kN">0</b><span>Nieuw · 30 dagen</span></div><div class="kpi"><b class="num" id="kP">0</b><span>Plekken in gebied</span></div></div>
+  <div class="area">
+    <div class="lab">Gebied <b id="rv">1,5 km</b></div>
+    <input id="r" type="range" min="0.5" max="8" step="0.1" value="1.5" aria-label="Straal in kilometer">
+    <div class="chips" role="group" aria-label="Middelpunt">
+      <button class="chip" data-c="5.1214,52.0907" aria-pressed="true">Binnenstad</button><button class="chip" data-c="5.0995,52.0924">Lombok</button><button class="chip" data-c="5.1335,52.0815">Oost</button><button class="chip" data-c="5.1180,52.0730">Zuid</button><button class="chip" data-c="5.0560,52.0981">Leidsche Rijn</button><button class="chip" data-c="5.1180,52.1120">Overvecht</button>
+    </div>
+  </div>
+  <nav class="tabs" role="group" aria-label="Weergave"><button class="tab" data-v="nieuw" aria-pressed="true">Activiteit<span class="c num" id="cN"></span></button><button class="tab" data-v="plekken" aria-pressed="false">Plekken<span class="c num" id="cP"></span></button></nav>
+  <div class="list" id="list"></div>
+  <footer class="foot" id="foot">Gemeenteblad Utrecht · KvK via Oozo · © OpenStreetMap</footer>
+</section>
+<aside class="insp" id="insp" hidden></aside>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const COL={aanvraag:"--aan",verleend:"--ok",ingeschreven:"--kvk",geweigerd:"--no"};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const LBL={aanvraag:"Aangevraagd",verleend:"Verleend",ingeschreven:"Nieuw bij KvK",geweigerd:"Geweigerd"};
+function glyph(f){const c=`var(${COL[f]||"--plek"})`;
+  if(f==="aanvraag")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><circle cx="8" cy="8" r="2.4" fill="${c}"/></svg>`;
+  if(f==="verleend")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(f==="ingeschreven")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M8 4.8v6.4M4.8 8h6.4" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  if(f==="geweigerd")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="var(--plek)"/></svg>`}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MN=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+const fd=d=>{const x=new Date(d);return isNaN(x)?"":x.getDate()+" "+MN[x.getMonth()]};
+const fy=d=>{const x=new Date(d);return isNaN(x)?"":x.getDate()+" "+MN[x.getMonth()]+" "+x.getFullYear()};
+const SOORT={restaurant:"Restaurant",cafe:"Café",fast_food:"Snel eten",bar:"Bar",pub:"Kroeg",ice_cream:"IJs",biergarten:"Biertuin",bakery:"Bakker",alcohol:"Slijterij",pastry:"Banket",deli:"Delicatessen",coffee:"Koffie",tea:"Thee",cheese:"Kaas",chocolate:"Chocolade",beverages:"Dranken",confectionery:"Snoep",wine:"Wijn"};
+let S={c:[5.1214,52.0907],r:1.5,v:"nieuw"};try{Object.assign(S,JSON.parse(localStorage.getItem("hr2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("hr2",JSON.stringify(S))}catch(e){}};
+let D={items:[],plekken:[]},sel=null;
+const km=(a,b)=>{const r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,h=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const inA=p=>km(S.c,[p.lon,p.lat])<=S.r;
+function ring(c,r){const p=[];for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;p.push([c[0]+r/(111.32*Math.cos(c[1]*Math.PI/180))*Math.cos(t),c[1]+r/110.574*Math.sin(t)])}return{type:"Feature",geometry:{type:"Polygon",coordinates:[p]}}}
+function kort(t){let x=t.replace(/,?\s*GU-Z\d{4}-\d+\s*$/,"").replace(/^(Aanvraag|Verleende|Afgehandelde|Geweigerde|Ingetrokken)\s+/i,"");
+  x=x.replace(/,\s*[^,]*\d+[A-Za-z]?(?:[-\s]\d+[A-Za-z]?)?\s*,?\s*(\d{4}\s?[A-Z]{2})?\s*(in )?Utrecht\s*$/,"").replace(/\s+in Utrecht\s*$/,"");
+  let m=x.match(/^(horecavergunning|exploitatievergunning|alcoholwetvergunning|terrasvergunning)[^,]*,\s*(.+)$/i);
+  if(m){const [n,...rest]=m[2].split(";");return n.replace(/\s+Utrecht$/,"").trim()+(rest.length?" · "+rest.join(";").trim():"")}
+  m=x.match(/^omgevingsvergunning,\s*(.+)$/i);if(m)x=m[1].replace(/^het\s+/i,"");
+  return x.charAt(0).toUpperCase()+x.slice(1)}
+const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/"+(dark?"dark":"positron"),center:S.c,zoom:13.3,attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+const cEl=document.createElement("div");cEl.style.cssText="width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent),0 2px 8px rgba(0,0,0,.3);cursor:grab";
+const centre=new maplibregl.Marker({element:cEl,draggable:true}).setLngLat(S.c).addTo(map);
+centre.on("drag",()=>{const l=centre.getLngLat();S.c=[l.lng,l.lat];map.getSource("ring")?.setData(ring(S.c,S.r))});
+centre.on("dragend",()=>{save();document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
+function render(){
+  const its=D.items.filter(inA).sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
+  const pl=D.plekken.filter(inA);const d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  kA.textContent=its.filter(i=>i.fase==="aanvraag").length;kN.textContent=its.filter(i=>(i.eerst||i.datum)>=d30).length;kP.textContent=pl.length;cN.textContent=its.length;cP.textContent=pl.length;
+  rv.textContent=S.r.toFixed(1).replace(".",",")+" km";r.value=S.r;r.style.setProperty("--p",((S.r-.5)/7.5*100)+"%");
+  if(S.v==="nieuw"){
+    const groups=[["Loopt nog",its.filter(i=>i.fase==="aanvraag")],["Nieuw bij de KvK",its.filter(i=>i.fase==="ingeschreven")],["Afgerond",its.filter(i=>i.fase==="verleend"||i.fase==="geweigerd")]].filter(g=>g[1].length);
+    list.innerHTML=groups.map(([t,a])=>`<div class="grp"><span>${t}</span><span class="num">${a.length}</span></div>`+a.map(i=>`<button class="it" data-i="${D.items.indexOf(i)}" aria-current="${sel===i}">${glyph(i.fase)}<span><b>${esc(kort(i.titel))}</b><small>${esc(String(i.adres||"").replace(/,\s*\d{4}\s?[A-Z]{2}\s*Utrecht$/,""))}${i.buurt?" · "+esc(i.buurt):""}</small></span><time class="num">${fd(i.datum)}</time></button>`).join("")).join("")||`<div class="empty">Niets in dit gebied. Maak de cirkel groter of sleep de stip.</div>`;
+  }else{
+    const by={};for(const p of pl){const k=SOORT[p.s]||p.s;(by[k]=by[k]||[]).push(p)}
+    list.innerHTML=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,a])=>`<div class="grp"><span>${esc(k)}</span><span class="num">${a.length}</span></div>`+a.sort((x,y)=>x.n.localeCompare(y.n,"nl")).map(p=>`<button class="it" data-p="${D.plekken.indexOf(p)}">${glyph()}<span><b>${esc(p.n)}</b><small>${esc(p.a||"")}</small></span><time></time></button>`).join("")).join("");
+  }
+  map.getSource("items")?.setData({type:"FeatureCollection",features:D.items.map((i,n)=>({type:"Feature",properties:{n,f:i.fase,in:inA(i)?1:0},geometry:{type:"Point",coordinates:[i.lon,i.lat]}}))});
+  map.getSource("plekken")?.setData({type:"FeatureCollection",features:D.plekken.map((p,n)=>({type:"Feature",properties:{n,name:p.n,in:inA(p)?1:0},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}))});
+}
+function fly(lon,lat,z){map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),z),offset:innerWidth>760?[186,0]:[0,-130],duration:700})}
+const X=`<button class="x" id="cx" aria-label="Sluiten"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+function showItem(i){sel=i;insp.hidden=false;
+  insp.innerHTML=X+`<span class="badge">${glyph(i.fase)}${LBL[i.fase]||esc(i.fase)}</span><h2>${esc(kort(i.titel))}</h2>
+  <dl class="meta"><dt>Adres</dt><dd>${esc(i.adres)}</dd>${i.buurt?`<dt>Buurt</dt><dd>${esc(i.buurt)}</dd>`:""}<dt>Datum</dt><dd>${fy(i.datum)}</dd><dt>Bron</dt><dd>${esc(i.bron)}</dd></dl>
+  <div class="raw">${esc(i.titel)}</div>${/^https:\/\//.test(i.url)?`<a class="go" href="${esc(i.url)}" target="_blank" rel="noopener"><span>${String(i.bron).startsWith("KvK")?"Bekijk inschrijving":"Lees de bekendmaking"}</span><span>↗</span></a>`:""}`;
+  fly(i.lon,i.lat,15.5);render()}
+function showPlek(p){insp.hidden=false;
+  insp.innerHTML=X+`<span class="badge">${glyph()}${esc(SOORT[p.s]||p.s)}</span><h2>${esc(p.n)}</h2><dl class="meta">${p.a?`<dt>Adres</dt><dd>${esc(p.a)}</dd>`:""}<dt>Bron</dt><dd>OpenStreetMap</dd></dl>
+  <a class="go" href="https://maps.apple.com/?ll=${p.lat},${p.lon}&q=${encodeURIComponent(p.n)}" target="_blank" rel="noopener"><span>Open in Apple Kaarten</span><span>↗</span></a>`;fly(p.lon,p.lat,16)}
+map.on("load",async()=>{
+  try{D=await (await fetch("data.json",{cache:"no-store"})).json()}catch(e){}
+  live.textContent=D.bijgewerkt?"Bijgewerkt "+fd(D.bijgewerkt):"Utrecht";
+  foot.innerHTML=`Dagelijks bijgewerkt uit het Gemeenteblad Utrecht, nieuwe KvK-inschrijvingen (via Oozo) en © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Geen cookies of tracking; je cirkel wordt alleen in je eigen browser onthouden. <a href="https://github.com/x9yxfsz8cd-ux/horeca-radar" target="_blank" rel="noopener">Broncode</a>`;
+  const A=css("--accent")||"#3F5BF6";
+  map.addSource("ring",{type:"geojson",data:ring(S.c,S.r)});
+  map.addLayer({id:"ring-f",type:"fill",source:"ring",paint:{"fill-color":A,"fill-opacity":dark?.06:.045}});
+  map.addLayer({id:"ring-l",type:"line",source:"ring",paint:{"line-color":A,"line-width":1.4,"line-opacity":.55}});
+  map.addSource("plekken",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  map.addLayer({id:"plekken",type:"circle",source:"plekken",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,1.6,16,4],"circle-color":dark?"#8A8A94":"#8D8B84","circle-opacity":["case",["==",["get","in"],1],.75,.2]}});
+  map.addLayer({id:"plekken-t",type:"symbol",source:"plekken",minzoom:16.2,layout:{"text-field":["get","name"],"text-size":11,"text-offset":[0,.9],"text-anchor":"top","text-font":["Noto Sans Regular"]},paint:{"text-color":dark?"#A1A1AA":"#6B6A66","text-halo-color":dark?"#0E0E10":"#F6F5F2","text-halo-width":1.4}});
+  map.addSource("items",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  const fc=["match",["get","f"],"aanvraag","#E8871E","verleend","#2E9E6A","ingeschreven","#7C5CE0","#D9463B"];
+  map.addLayer({id:"items-halo",type:"circle",source:"items",filter:["all",["==",["get","f"],"aanvraag"],["==",["get","in"],1]],paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,12,16,20],"circle-color":"#E8871E","circle-opacity":.14}});
+  map.addLayer({id:"items",type:"circle",source:"items",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,4.5,16,8],"circle-color":fc,"circle-stroke-color":dark?"#0E0E10":"#FFFFFF","circle-stroke-width":2,"circle-opacity":["case",["==",["get","in"],1],1,.3],"circle-stroke-opacity":["case",["==",["get","in"],1],1,.3]}});
+  for(const l of ["items","plekken"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")}
+  map.on("click","items",e=>showItem(D.items[e.features[0].properties.n]));
+  map.on("click","plekken",e=>showPlek(D.plekken[e.features[0].properties.n]));
+  render();
+});
+r.oninput=()=>{S.r=+r.value;map.getSource("ring")?.setData(ring(S.c,S.r));render();save()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c){S.c=b.dataset.c.split(",").map(Number);centre.setLngLat(S.c);map.getSource("ring")?.setData(ring(S.c,S.r));document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));fly(S.c[0],S.c[1],13.3);save();render()}
+  else if(b.dataset.v){S.v=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));save();render()}
+  else if(b.dataset.i)showItem(D.items[+b.dataset.i]);
+  else if(b.dataset.p)showPlek(D.plekken[+b.dataset.p]);
+  else if(b.id==="cx"){insp.hidden=true;sel=null;render()}
+  else if(b.id==="handle")pane.classList.toggle("big");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){insp.hidden=true;sel=null}});
+</script>
+</body>
+</html>
