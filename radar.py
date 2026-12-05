@@ -76,9 +76,12 @@ def bekendmakingen(sinds):
             dt = (re.findall(r"<dt:available>(.*?)</dt:available>|<dcterms:available>(.*?)</dcterms:available>", r) or [("", "")])[0]
             datum = (dt[0] or dt[1] or (re.findall(r"<dcterms:modified>(.*?)</dcterms:modified>", r) or [""])[0])[:10]
             url = (re.findall(r"<gzd:preferredUrl>(.*?)</gzd:preferredUrl>", r) or ["https://zoek.officielebekendmakingen.nl/" + ident])[0]
-            if not HORECA_WOORDEN.search(titel) or re.search(r"verordening|leges|beleidsregel|omgevingsplan|tijdelijke exploitatievergunning|evenement", titel, re.I):
+            if NIET.search(titel):
                 continue
-            uit.append({"titel": titel, "id": ident, "datum": datum, "url": url})
+            plan = bool(PLAN.search(titel)) and not HORECA_WOORDEN.search(titel)
+            if not (HORECA_WOORDEN.search(titel) or plan):
+                continue
+            uit.append({"titel": titel, "id": ident, "datum": datum, "url": url, "plan": plan})
         n = int((re.findall(r"numberOfRecords>(\d+)<", t) or ["0"])[0])
         start += 100
         if start > n:
@@ -86,12 +89,63 @@ def bekendmakingen(sinds):
     return uit
 
 
+NIET = re.compile(r"verordening|leges|beleidsregel|beleidsprogramma|mandaat|tijdelijke exploitatievergunning|evenement|bruidsschat|vangnetregeling|"
+                  r"aanwijzingsbesluit|omgevingsvisie|grens bebouwde kom|huisvesting|verkeersmaatregel|^eerste wijziging omgevingsplan$|^kennisgeving ontwerp eerste wijziging", re.I)
+PLAN = re.compile(r"omgevingsplan|bestemmingsplan|projectbesluit|wijzigingsplan|uitwerkingsplan", re.I)
+PLAN_RUIS = re.compile(r"\b(vaststelling|definitief|ontwerp|ontwerpwijziging|kennisgeving|voornemen|besluit|wijziging|wijzigen|omzetting|tam-|tam|"
+                       r"omgevingsplan|bestemmingsplan|projectbesluit|herontwikkeling|voormalige|deel|opname|regeling|aanwijzing|monumenten|"
+                       r"omgevingsvergunningen?|voor|het|de|van|en|in|op|chw|technisch|bouwen|rijksmonumentenactiviteit\w*)\b", re.I)
+
+
+def plan_plek(t):
+    """Probeer een plannaam ('TAM-omgevingsplan Matserterrein Croeselaan') op de kaart te zetten via straat- of buurtnamen."""
+    for deel in re.split(r"[,;:'\u2018\u2019\"()]", t):
+        kaal = re.sub(r"\s+", " ", PLAN_RUIS.sub(" ", deel)).strip(" -")
+        if len(kaal) < 4:
+            continue
+        woorden = kaal.split()
+        for n in range(min(3, len(woorden)), 0, -1):
+            for i in range(len(woorden) - n, -1, -1):
+                kandidaat = " ".join(woorden[i:i + n])
+                if len(kandidaat) < 5:
+                    continue
+                for k in dict.fromkeys([kandidaat, re.sub(r"(gevangenis|terrein|kwartier|complex|locatie|gebied|kazerne|kavel|hof)$", "", kandidaat, flags=re.I)]):
+                    g = geocode_soort(k, "(weg OR buurt OR wijk)") if len(k) >= 5 else None
+                    if g:
+                        return g
+    return None
+
+
+def geocode_soort(q, soort):
+    key = soort + "|" + q
+    if key in _GEO:
+        return _GEO[key]
+    try:
+        u = ("https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=weergavenaam,centroide_ll,buurtnaam,type,score&fq=gemeentenaam:Utrecht&fq=type:"
+             + urllib.parse.quote(soort) + "&q=" + urllib.parse.quote(q))
+        d = json.loads(get(u, tijd=20))["response"]["docs"]
+        _GEO[key] = None
+        if d and q.lower().split()[0] in d[0]["weergavenaam"].lower():
+            m = re.match(r"POINT\(([\d.]+) ([\d.]+)\)", d[0]["centroide_ll"])
+            _GEO[key] = (float(m.group(2)), float(m.group(1)), d[0]["weergavenaam"], d[0].get("buurtnaam", "") or d[0]["weergavenaam"].split(",")[0])
+    except Exception as e:
+        log("  geocode mislukt", q, e)
+        _GEO[key] = None
+    return _GEO[key]
+
+
+ADRES = re.compile(r"([A-Z\'][\w\'.-]*(?:\s+[\w\'.-]+){0,5}?\s+\d+[A-Za-z]?(?:\s*(?:-|en)\s*\d+\s*[A-Za-z]{0,2})?)"
+                   r"\s*,?\s*(\d{4}\s?[A-Z]{2})?\s*,?\s*(?:te\s+|in\s+)?(Utrecht|Vleuten|De Meern|Haarzuilens)\b")
+
+
 def adres_uit_titel(t):
-    m = re.search(r",\s*([^,]*?\d+[A-Za-z]?(?:[-\s]\d+[A-Za-z]?)?)\s*,?\s*(\d{4}\s?[A-Z]{2})?\s*(?:in )?Utrecht", t)
-    if m:
-        return (m.group(1) + " " + (m.group(2) or "")).strip()
-    m = re.search(r"([A-Z][\w .'-]+? \d+[A-Za-z]?)\s+in Utrecht", t)
-    return m.group(1) if m else None
+    """'Dorpsstraat 14, 3451BK Vleuten' -> 'Dorpsstraat 14 3451BK Vleuten'. Neemt de laatste adresachtige match."""
+    ms = list(ADRES.finditer(t))
+    if not ms:
+        return None
+    m = ms[-1]
+    straat = re.sub(r"\s*(?:-|en)\s*\d+\s*[A-Za-z]{0,2}$", "", m.group(1)).strip()
+    return " ".join(x for x in (straat, (m.group(2) or "").replace(" ", ""), m.group(3)) if x)
 
 
 def soort_bekendmaking(t):
@@ -183,7 +237,7 @@ def main():
     eerste = not st
     for k in ("items", "gezien", "osm", "kvk_wacht"):
         st.setdefault(k, {})
-    sinds = (date.today() - timedelta(days=120 if eerste else 21)).isoformat()
+    sinds = (date.today() - timedelta(days=120 if eerste else (400 if "--herbekijk" in os.sys.argv else 21))).isoformat()
 
     try:
         bm = bekendmakingen(sinds)
@@ -196,10 +250,15 @@ def main():
             continue
         st["gezien"][b["id"]] = date.today().isoformat()
         adr = adres_uit_titel(b["titel"])
-        g = geocode(adr + " Utrecht") if adr else None
+        g = geocode(adr) if adr else None
+        if not g and b["plan"]:
+            g = plan_plek(b["titel"])
         if not g:
+            log("  geen plek voor:", b["titel"][:90])
             continue
         fase, zaak = soort_bekendmaking(b["titel"])
+        if b["plan"]:
+            fase = "plan"
         key = "zaak:" + (zaak or b["id"])
         oud = st["items"].get(key) or {}
         st["items"][key] = {"bron": "Gemeenteblad", "titel": b["titel"], "adres": g[2], "buurt": g[3], "lat": g[0], "lon": g[1],
