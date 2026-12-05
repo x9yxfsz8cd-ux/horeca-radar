@@ -52,6 +52,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;heigh
 input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--line)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--solid);border:1px solid var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.find{position:relative;display:flex;gap:6px;margin-bottom:12px}
+.find input{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--solid);padding:0 12px 0 34px;font-size:14px;outline:none;-webkit-appearance:none}
+.find input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.find .ic{position:absolute;left:11px;top:10px;color:var(--ink3);pointer-events:none}
+.loc{width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--solid);display:grid;place-items:center;color:var(--ink2)}
+.loc:hover{color:var(--ink)}.loc[aria-busy=true]{opacity:.5}
+.sug{position:absolute;left:0;right:42px;top:40px;z-index:10;background:var(--solid);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);margin:0;padding:4px;list-style:none;max-height:260px;overflow:auto}
+.sug button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:13.5px}
+.sug button small{display:block;color:var(--ink3);font-size:11.5px}
+.sug button:hover,.sug button[aria-selected=true]{background:var(--hover)}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:8px}
+.toast{position:absolute;z-index:20;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:var(--sh);pointer-events:none}
 .chip{font-size:12px;padding:5px 10px;border-radius:999px;color:var(--ink2);border:1px solid var(--line);transition:.15s}
 .chip:hover{background:var(--hover)}.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--solid)}
 .tabs{display:flex;gap:18px;padding:12px 18px 0;border-bottom:1px solid var(--line)}
@@ -87,7 +99,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media (max-width:760px){
  .pane{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;height:48%;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
  .pane.big{height:88%}
- .handle{display:block;width:36px;height:4px;border-radius:4px;background:var(--ink3);opacity:.5;margin:8px auto 0}
+ .pane{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .list{overflow:visible;flex:none;min-height:auto}
+ .top{padding:12px 16px 10px}.kpi{padding:8px 16px}.kpi b{font-size:18px}.kpi span{margin-top:4px;font-size:11px}
+ .area{padding:12px 16px 10px}.hint{display:none}
+ .tabs{position:sticky;top:0;z-index:2;background:var(--solid)}
+ .handle{position:sticky;top:0;z-index:3}
+ .tabs{top:20px}
+ .handle{display:block;width:100%;height:20px;flex:none;background:var(--solid)}
+ .handle::after{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--ink3);opacity:.5;margin:8px auto 0}
  .insp{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -100,11 +120,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <header class="top"><span class="mark" aria-hidden="true"><i></i></span><h1>Horeca-radar</h1><span class="live" id="live">Utrecht</span></header>
   <div class="kpis"><div class="kpi"><b class="num" id="kA">0</b><span>Lopende aanvragen</span></div><div class="kpi"><b class="num" id="kN">0</b><span>Nieuw · 30 dagen</span></div><div class="kpi"><b class="num" id="kP">0</b><span>Plekken in gebied</span></div></div>
   <div class="area">
+    <div class="find" role="search">
+      <svg class="ic" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.6 10.6 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Adres, straat, postcode of buurt" autocomplete="off" aria-label="Zoek een plek in Utrecht" aria-controls="sug" aria-expanded="false">
+      <button class="loc" id="loc" title="Mijn locatie" aria-label="Gebruik mijn locatie"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <ul class="sug" id="sug" role="listbox" hidden></ul>
+    </div>
     <div class="lab">Gebied <b id="rv">1,5 km</b></div>
     <input id="r" type="range" min="0.5" max="8" step="0.1" value="1.5" aria-label="Straal in kilometer">
-    <div class="chips" role="group" aria-label="Middelpunt">
-      <button class="chip" data-c="5.1214,52.0907" aria-pressed="true">Binnenstad</button><button class="chip" data-c="5.0995,52.0924">Lombok</button><button class="chip" data-c="5.1335,52.0815">Oost</button><button class="chip" data-c="5.1180,52.0730">Zuid</button><button class="chip" data-c="5.0560,52.0981">Leidsche Rijn</button><button class="chip" data-c="5.1180,52.1120">Overvecht</button>
+    <div class="chips" role="group" aria-label="Snel naar">
+      <button class="chip" data-c="5.1214,52.0907" aria-pressed="false">Binnenstad</button><button class="chip" data-c="5.0995,52.0924">Lombok</button><button class="chip" data-c="5.1335,52.0815">Oost</button><button class="chip" data-c="5.1180,52.0730">Zuid</button><button class="chip" data-c="5.0560,52.0981">Leidsche Rijn</button><button class="chip" data-c="5.1180,52.1120">Overvecht</button>
     </div>
+    <p class="hint">Of tik op de kaart, of sleep de blauwe stip.</p>
   </div>
   <nav class="tabs" role="group" aria-label="Weergave"><button class="tab" data-v="nieuw" aria-pressed="true">Activiteit<span class="c num" id="cN"></span></button><button class="tab" data-v="plekken" aria-pressed="false">Plekken<span class="c num" id="cP"></span></button></nav>
   <div class="list" id="list"></div>
@@ -142,10 +169,20 @@ function kort(t){let x=t.replace(/,?\s*GU-Z\d{4}-\d+\s*$/,"").replace(/^(Aanvraa
 const dark=matchMedia("(prefers-color-scheme: dark)").matches;
 const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/"+(dark?"dark":"positron"),center:S.c,zoom:13.3,attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false});
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+try{new ResizeObserver(()=>map.resize()).observe(document.getElementById("map"))}catch(e){}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)map.resize()});
 const cEl=document.createElement("div");cEl.style.cssText="width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent),0 2px 8px rgba(0,0,0,.3);cursor:grab";
 const centre=new maplibregl.Marker({element:cEl,draggable:true}).setLngLat(S.c).addTo(map);
+function zetMidden(c,naam,vlieg=true,label=""){S.c=[+c[0],+c[1]];q.value=label;centre.setLngLat(S.c);map.getSource("ring")?.setData(ring(S.c,S.r));
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===naam));
+  if(vlieg)pasIn(700);
+  save();render()}
+function pasIn(dur){const b=new maplibregl.LngLatBounds();ring(S.c,S.r).geometry.coordinates[0].forEach(p=>b.extend(p));
+  map.fitBounds(b,{padding:innerWidth>760?{top:40,bottom:40,left:400,right:40}:{top:20,bottom:Math.round(innerHeight*.5)+10,left:16,right:16},duration:dur,maxZoom:16})}
+function toast(t){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";document.body.appendChild(el)}
+  el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 centre.on("drag",()=>{const l=centre.getLngLat();S.c=[l.lng,l.lat];map.getSource("ring")?.setData(ring(S.c,S.r))});
-centre.on("dragend",()=>{save();document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
+centre.on("dragend",()=>{q.value="";save();document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
 function render(){
   const its=D.items.filter(inA).sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
   const pl=D.plekken.filter(inA);const d30=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
@@ -161,7 +198,7 @@ function render(){
   map.getSource("items")?.setData({type:"FeatureCollection",features:D.items.map((i,n)=>({type:"Feature",properties:{n,f:i.fase,in:inA(i)?1:0},geometry:{type:"Point",coordinates:[i.lon,i.lat]}}))});
   map.getSource("plekken")?.setData({type:"FeatureCollection",features:D.plekken.map((p,n)=>({type:"Feature",properties:{n,name:p.n,in:inA(p)?1:0},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}))});
 }
-function fly(lon,lat,z){map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),z),offset:innerWidth>760?[186,0]:[0,-130],duration:700})}
+function fly(lon,lat,z){map.flyTo({center:[lon,lat],zoom:Math.max(map.getZoom(),z),offset:innerWidth>760?[186,0]:[0,-20],duration:700})}
 const X=`<button class="x" id="cx" aria-label="Sluiten"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
 function showItem(i){sel=i;insp.hidden=false;
   insp.innerHTML=X+`<span class="badge">${glyph(i.fase)}${LBL[i.fase]||esc(i.fase)}</span><h2>${esc(kort(i.titel))}</h2>
@@ -188,19 +225,45 @@ map.on("load",async()=>{
   map.addLayer({id:"items",type:"circle",source:"items",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,4.5,16,8],"circle-color":fc,"circle-stroke-color":dark?"#0E0E10":"#FFFFFF","circle-stroke-width":2,"circle-opacity":["case",["==",["get","in"],1],1,.3],"circle-stroke-opacity":["case",["==",["get","in"],1],1,.3]}});
   for(const l of ["items","plekken"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")}
   map.on("click","items",e=>showItem(D.items[e.features[0].properties.n]));
+  map.on("click",e=>{if(map.queryRenderedFeatures(e.point,{layers:["items","plekken"]}).length)return;
+    if(!insp.hidden){insp.hidden=true;sel=null;render();return}
+    zetMidden([e.lngLat.lng,e.lngLat.lat],null,false)});
   map.on("click","plekken",e=>showPlek(D.plekken[e.features[0].properties.n]));
-  render();
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c.split(",").map(Number).every((v,i)=>Math.abs(v-S.c[i])<1e-4)));
+  render();pasIn(0);
 });
 r.oninput=()=>{S.r=+r.value;map.getSource("ring")?.setData(ring(S.c,S.r));render();save()};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.c){S.c=b.dataset.c.split(",").map(Number);centre.setLngLat(S.c);map.getSource("ring")?.setData(ring(S.c,S.r));document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));fly(S.c[0],S.c[1],13.3);save();render()}
+  if(b.dataset.c){zetMidden(b.dataset.c.split(",").map(Number),b.dataset.c)}
   else if(b.dataset.v){S.v=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));save();render()}
   else if(b.dataset.i)showItem(D.items[+b.dataset.i]);
   else if(b.dataset.p)showPlek(D.plekken[+b.dataset.p]);
   else if(b.id==="cx"){insp.hidden=true;sel=null;render()}
   else if(b.id==="handle")pane.classList.toggle("big");
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){insp.hidden=true;sel=null}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){insp.hidden=true;sel=null;sluitSug()}});
+let sugs=[],act=-1,qt,qn=0;
+function sluitSug(){sug.hidden=true;q.setAttribute("aria-expanded","false");act=-1}
+function toonSug(){sug.innerHTML=sugs.map((d,i)=>`<li><button role="option" data-s="${i}" aria-selected="${i===act}">${esc(d.t)}<small>${esc(d.k)}</small></button></li>`).join("")||`<li><button disabled>Niets gevonden in Utrecht</button></li>`;
+  sug.hidden=false;q.setAttribute("aria-expanded","true")}
+const SOORT_PDOK={adres:"Adres",weg:"Straat",postcode:"Postcode",buurt:"Buurt",wijk:"Wijk",woonplaats:"Plaats"};
+q.addEventListener("input",()=>{clearTimeout(qt);const v=q.value.trim();if(v.length<2){sluitSug();return}
+  qt=setTimeout(async()=>{const n=++qn;try{
+    const u="https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=6&fl=weergavenaam,centroide_ll,type&fq=gemeentenaam:Utrecht&fq=type:(adres OR weg"+(/^\d{4}/.test(v)?" OR postcode":"")+" OR buurt OR wijk)&q="+encodeURIComponent(v);
+    const d=(await (await fetch(u)).json()).response.docs;if(n!==qn)return;
+    sugs=d.map(x=>{const m=/POINT\(([\d.]+) ([\d.]+)\)/.exec(x.centroide_ll);return m&&{t:x.weergavenaam.replace(/, Utrecht$/,""),k:SOORT_PDOK[x.type]||x.type,c:[+m[1],+m[2]]}}).filter(Boolean);
+    act=-1;toonSug()}catch(e){toast("Zoeken lukt nu niet")}},220)});
+q.addEventListener("keydown",e=>{if(sug.hidden)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();act=(act+(e.key==="ArrowDown"?1:-1)+sugs.length)%sugs.length;toonSug()}
+  else if(e.key==="Enter"){e.preventDefault();const d=sugs[act<0?0:act];if(d)kies(d)}});
+function kies(d){sluitSug();q.blur();zetMidden(d.c,null,true,d.t)}
+sug.addEventListener("mousedown",e=>e.preventDefault());
+sug.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)kies(sugs[+b.dataset.s])});
+q.addEventListener("blur",()=>setTimeout(sluitSug,120));
+loc.addEventListener("click",()=>{if(!navigator.geolocation){toast("Locatie wordt niet ondersteund");return}
+  loc.setAttribute("aria-busy","true");
+  navigator.geolocation.getCurrentPosition(p=>{loc.removeAttribute("aria-busy");zetMidden([p.coords.longitude,p.coords.latitude],null);q.value="";toast("Cirkel staat op je locatie")},
+    ()=>{loc.removeAttribute("aria-busy");toast("Locatie niet beschikbaar")},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
 </script>
 </body>
 </html>
