@@ -23,11 +23,11 @@ HORECA_WOORDEN = re.compile(r"horeca|thee|koffiebar|restaurant|caf[eé]\b|lunchr
                             r"cafetaria|bakker|banket|patisserie|slijter|alcoholwet|drank- en horeca|exploitatievergunning|"
                             r"ijssalon|koffie|brasserie|bistro|grillroom|shoarma|sushi|wijnbar|proeflokaal", re.I)
 BRANCHE_WOORDEN = re.compile(r"restaurant|caf[eé]|eetgelegenhe|horeca|maaltijd|bezorg|afhaal|cafetaria|snack|lunch|"
-                             r"bakker|brood|banket|slijter|dranken|wijn|bier|catering|ijs|koffie|thee|bar\b|kantine|"
-                             r"eten|food|pizz|traiteur|delicatess", re.I)
+                             r"bakker|brood|banket|slijter|dranken|wijn|bier|catering|\bijs|koffie|thee|bar\b|kantine|"
+                             r"\beten|food|pizz|traiteur|delicatess", re.I)
 NAAM_WOORDEN = re.compile(r"pizz|bakker|bakery|brood|banket|patiss|caf[eé]|coffee|koffie|espresso|bistro|brasserie|restaurant|"
-                          r"\bbar\b|lunch|kitchen|keuken|food|eat|grill|burger|sushi|ramen|poke|kebab|shoarma|d[oö]ner|taco|wok|thai|"
-                          r"indian|catering|thee|\btea\b|matcha|chai|roaster|branderij|\bijs|gelato|wijn|wine|bier|brouw|slijter|drank|deli|bagel|bowl|snack|friet|frites|"
+                          r"\bbar\b|lunch|kitchen|keuken|food|\beat\b|brew|\bbake|grill|burger|sushi|ramen|poke|kebab|shoarma|d[oö]ner|taco|wok|thai|"
+                          r"indian|catering|thee|\btea\b|matcha|chai|roaster|branderij|\bijs|gelato|wijn|wine|bier|brouwerij|slijter|drank|deli|bagel|bowl|snack|friet|frites|"
                           r"tapas|pasta|trattoria|osteria|noodle|dumpling|bao|chocolat|taart|cake|donut|juice|smoothie", re.I)
 
 
@@ -175,6 +175,11 @@ def soort_bekendmaking(t):
     fase = "verleend" if re.search(r"verleend|afgehandeld|besluit", tl) else ("geweigerd" if "geweigerd" in tl or "ingetrokken" in tl else "aanvraag")
     return fase, (re.findall(r"GU-Z\d{4}-\d+", t) or [None])[0]
 
+SOORT = {"restaurant": "restaurant", "cafe": "café", "fast_food": "snackbar/afhaal", "bar": "bar", "pub": "kroeg",
+         "ice_cream": "ijssalon", "biergarten": "biertuin", "bakery": "bakker", "alcohol": "slijter", "pastry": "banketbakker",
+         "deli": "delicatessen", "coffee": "koffie", "tea": "thee", "confectionery": "snoep", "wine": "wijn",
+         "cheese": "kaas", "chocolate": "chocolade", "beverages": "dranken"}
+
 
 # ---------- 2. Oozo (KvK) ----------
 def oozo_detail(pad):
@@ -301,11 +306,47 @@ def main():
             "adres": o["adres"], "buurt": o.get("buurt", ""), "lat": o["lat"], "lon": o["lon"], "fase": "ingeschreven",
             "datum": date.today().isoformat(), "url": o["url"], "eerst": o["eerst"]}
 
-    if (date.today() - date.fromisoformat(st.get("osm_datum", "2000-01-01"))).days >= 7:
+    if (date.today() - date.fromisoformat(st.get("osm_datum", "2000-01-01"))).days >= 2:
         p = osm_plekken()
         if p is not None:
             log("osm: %d plekken" % len(p))
+            # Wat er sinds de vorige keer op de kaart is bijgekomen, is meestal net open.
+            # Bij de allereerste keer is alles 'nieuw', dus dan niets melden.
+            vorige = st.get("osm") or {}
+            if vorige:
+                for k, v in p.items():
+                    if k in vorige or "osm:" + k in st["items"]:
+                        continue
+                    soort, nr = k[4], k[5:]
+                    st["items"]["osm:" + k] = {"bron": "OpenStreetMap", "titel": v["n"] + " · " + SOORT.get(v["s"], v["s"]),
+                        "adres": v["a"] + " Utrecht" if v["a"] else "Utrecht", "buurt": "", "lat": v["lat"], "lon": v["lon"],
+                        "fase": "open", "datum": date.today().isoformat(),
+                        "url": "https://www.openstreetmap.org/%s/%s" % ({"n": "node", "w": "way", "r": "relation"}[soort], nr),
+                        "eerst": date.today().isoformat()}
+                    log("  nieuw op de kaart:", v["n"], v["a"])
             st["osm"], st["osm_datum"] = p, date.today().isoformat()
+
+    # Zelf gezien: zaken die nog in geen enkele bron staan (handmatig.json, één regel per zaak)
+    try:
+        hand = json.load(open(os.path.join(BASE, "handmatig.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        hand = []
+    for h in hand:
+        key = "hand:" + re.sub(r"[^a-z0-9]+", "-", h["naam"].lower())
+        if key in st["items"]:
+            continue
+        g = geocode(h["adres"])
+        if g:
+            st["items"][key] = {"bron": "Zelf gezien", "titel": h["naam"] + (" · " + h["soort"] if h.get("soort") else ""),
+                "adres": g[2], "buurt": g[3], "lat": g[0], "lon": g[1], "fase": "open", "datum": h["datum"],
+                "url": h.get("url", ""), "eerst": h["datum"]}
+
+    # KvK-treffers die met de strengere woordenlijst geen horeca meer zijn, opruimen
+    for k in [k for k, v in st["items"].items() if v.get("bron") == "KvK (Oozo)"]:
+        naam, _, branche = st["items"][k]["titel"].partition(" · ")
+        if not (BRANCHE_WOORDEN.search(branche) or NAAM_WOORDEN.search(naam)):
+            log("  opgeruimd:", naam)
+            del st["items"][k]
 
     # items ouder dan een jaar vallen weg
     grens = (date.today() - timedelta(days=365)).isoformat()

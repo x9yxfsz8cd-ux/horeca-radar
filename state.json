@@ -1,29 +1,5 @@
 {
 "items": {
-"kvk:9321053": {
-"bron": "KvK (Oozo)",
-"titel": "Praktijk W Brouwers",
-"adres": "Doelenstraat, 3512XJ Utrecht",
-"buurt": "",
-"lat": 52.08246666,
-"lon": 5.12425941,
-"fase": "ingeschreven",
-"datum": "2026-12-05",
-"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/lange-nieuwstraat-en-omgeving/9321053/praktijk-w-brouwers",
-"eerst": "2026-12-05"
-},
-"kvk:9324360": {
-"bron": "KvK (Oozo)",
-"titel": "Freek Ouwersloot Creaties",
-"adres": "Hermannus Elconiusstraat, 3553VA Utrecht",
-"buurt": "",
-"lat": 52.10676861,
-"lon": 5.09093904,
-"fase": "ingeschreven",
-"datum": "2026-12-05",
-"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/julianapark-en-omgeving/9324360/freek-ouwersloot-creaties",
-"eerst": "2026-12-05"
-},
 "zaak:GU-Z2025-0034517": {
 "bron": "Gemeenteblad",
 "titel": "Aanvraag horecavergunning, Restaurant Anason; overname met terras, Laan van Nieuw-Guinea 141 in Utrecht, GU-Z2025-0034517",
@@ -1643,6 +1619,18 @@
 "eerst": "2026-06-04",
 "richting": "meer",
 "uitleg": "aan de Croeselaan van maximaal 55.000 m2, inclusief de renovatie van het huidige kantoorgebouw Zilver, een auditorium en publieksgerichte plintfuncties, zoals horeca, sport, een bankfiliaal en detailhandel. Ook maakt dit plan de realisatie van maximaal 150 won"
+},
+"hand:brew-bake": {
+"bron": "Zelf gezien",
+"titel": "Brew&bake · koffie en bakery",
+"adres": "Lijnmarkt, Utrecht",
+"buurt": "",
+"lat": 52.08972196,
+"lon": 5.12045344,
+"fase": "open",
+"datum": "2026-12-06",
+"url": "",
+"eerst": "2026-12-06"
 }
 },
 "gezien": {
@@ -2047,7 +2035,8 @@
 "gmb-2025-528891": "2026-12-05",
 "gmb-2025-540885": "2026-12-05",
 "gmb-2026-260459": "2026-12-05",
-"gmb-2025-528904": "2026-12-05"
+"gmb-2025-528904": "2026-12-05",
+"oozo:9327260": "2026-12-06"
 },
 "osm": {
 "osm:n20986681": {
@@ -12664,8 +12653,20 @@
 "buurt": "",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/leidsche-rijn/rijnvliet/9315321/belle-sensa"
+},
+"9327260": {
+"naam": "Alisio Aula",
+"branche": "",
+"adres": "Jutfaseweg, 3522HA Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/rivierenwijk/9327260/alisio-aula",
+"oid": "9327260",
+"lat": 52.07760786,
+"lon": 5.12100902,
+"buurt": "",
+"eerst": "2026-12-06",
+"pad": "/bedrijven/utrecht/zuidwest/rivierenwijk/9327260/alisio-aula"
 }
 },
 "osm_datum": "2026-12-05",
-"bijgewerkt": "2026-12-05T21:54+01:00"
+"bijgewerkt": "2026-12-06T08:39+01:00"
 }

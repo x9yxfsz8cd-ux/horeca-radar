@@ -20,7 +20,7 @@
 /* Map-first, calm. One floating inspector column; hairlines instead of boxes; status as small tinted glyphs. */
 :root{
   --bg:#F6F5F2;--glass:rgba(252,251,249,.78);--solid:#FCFBF9;--ink:#17171A;--ink2:#5D5D66;--ink3:#9A9AA3;--line:rgba(23,23,26,.08);--hover:rgba(23,23,26,.04);
-  --accent:#3F5BF6;--aan:#E8871E;--ok:#2E9E6A;--kvk:#7C5CE0;--plan:#0E9AA7;--no:#D9463B;--plek:#B5B3AC;
+  --accent:#3F5BF6;--aan:#E8871E;--ok:#2E9E6A;--kvk:#7C5CE0;--open:#D6336C;--plan:#0E9AA7;--no:#D9463B;--plek:#B5B3AC;
   --sh:0 1px 0 rgba(255,255,255,.6) inset,0 24px 60px -20px rgba(20,20,30,.22),0 2px 6px rgba(20,20,30,.06);
   --f:"Geist",ui-sans-serif,-apple-system,system-ui,sans-serif;--m:"Geist Mono",ui-monospace,monospace;
 }
@@ -140,14 +140,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <aside class="insp" id="insp" hidden></aside>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-const COL={aanvraag:"--aan",verleend:"--ok",ingeschreven:"--kvk",plan:"--plan",geweigerd:"--no"};
+const COL={aanvraag:"--aan",verleend:"--ok",ingeschreven:"--kvk",open:"--open",plan:"--plan",geweigerd:"--no"};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const lbl=i=>i.fase==="plan"?({minder:"Plan · minder horeca",meer:"Plan · horeca erbij"}[i.richting]||"Plan · horeca genoemd"):(LBL[i.fase]||i.fase);
-const LBL={aanvraag:"Aangevraagd",verleend:"Verleend",ingeschreven:"Nieuw bij KvK",plan:"Plan met horeca",geweigerd:"Geweigerd"};
+const LBL={aanvraag:"Aangevraagd",verleend:"Verleend",ingeschreven:"Nieuw bij KvK",open:"Net open",plan:"Plan met horeca",geweigerd:"Geweigerd"};
 function glyph(f){const c=`var(${COL[f]||"--plek"})`;
   if(f==="aanvraag")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="2.4 2.2"/><circle cx="8" cy="8" r="2.4" fill="${c}"/></svg>`;
   if(f==="verleend")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   if(f==="ingeschreven")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M8 4.8v6.4M4.8 8h6.4" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  if(f==="open")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M8 4.2l1.1 2.4 2.6.3-1.9 1.8.5 2.6L8 10l-2.3 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#fff"/></svg>`;
   if(f==="plan")return `<svg class="st" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M5 6h6M5 8.5h6M5 11h3.5" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/></svg>`;
   if(f==="geweigerd")return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   return `<svg class="st" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="var(--plek)"/></svg>`}
@@ -193,7 +194,7 @@ function render(){
   kA.textContent=its.filter(i=>i.fase==="aanvraag").length;kN.textContent=its.filter(i=>(i.eerst||i.datum)>=d30).length;kP.textContent=pl.length;cN.textContent=its.length;cP.textContent=pl.length;
   rv.textContent=S.r.toFixed(1).replace(".",",")+" km";r.value=S.r;r.style.setProperty("--p",((S.r-.5)/7.5*100)+"%");
   if(S.v==="nieuw"){
-    const groups=[["Loopt nog",its.filter(i=>i.fase==="aanvraag")],["Plannen met horeca",its.filter(i=>i.fase==="plan")],["Nieuw bij de KvK",its.filter(i=>i.fase==="ingeschreven")],["Afgerond",its.filter(i=>i.fase==="verleend"||i.fase==="geweigerd")]].filter(g=>g[1].length);
+    const groups=[["Net open",its.filter(i=>i.fase==="open")],["Loopt nog",its.filter(i=>i.fase==="aanvraag")],["Plannen met horeca",its.filter(i=>i.fase==="plan")],["Nieuw bij de KvK",its.filter(i=>i.fase==="ingeschreven")],["Afgerond",its.filter(i=>i.fase==="verleend"||i.fase==="geweigerd")]].filter(g=>g[1].length);
     list.innerHTML=groups.map(([t,a])=>`<div class="grp"><span>${t}</span><span class="num">${a.length}</span></div>`+a.map(i=>`<button class="it" data-i="${D.items.indexOf(i)}" aria-current="${sel===i}">${glyph(i.fase)}<span><b>${esc(kort(i.titel))}</b><small>${i.fase==="plan"?esc(lbl(i).replace("Plan · ",""))+" · ":""}${esc(String(i.adres||"").replace(/,\s*\d{4}\s?[A-Z]{2}\s*Utrecht$/,""))}${i.buurt?" · "+esc(i.buurt):""}</small></span><time class="num">${fd(i.datum)}</time></button>`).join("")).join("")||`<div class="empty">Niets in dit gebied. Maak de cirkel groter of sleep de stip.</div>`;
   }else{
     const by={};for(const p of pl){const k=SOORT[p.s]||p.s;(by[k]=by[k]||[]).push(p)}
@@ -224,7 +225,7 @@ map.on("load",async()=>{
   map.addLayer({id:"plekken",type:"circle",source:"plekken",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,1.6,16,4],"circle-color":dark?"#8A8A94":"#8D8B84","circle-opacity":["case",["==",["get","in"],1],.75,.2]}});
   map.addLayer({id:"plekken-t",type:"symbol",source:"plekken",minzoom:16.2,layout:{"text-field":["get","name"],"text-size":11,"text-offset":[0,.9],"text-anchor":"top","text-font":["Noto Sans Regular"]},paint:{"text-color":dark?"#A1A1AA":"#6B6A66","text-halo-color":dark?"#0E0E10":"#F6F5F2","text-halo-width":1.4}});
   map.addSource("items",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
-  const fc=["match",["get","f"],"aanvraag","#E8871E","verleend","#2E9E6A","ingeschreven","#7C5CE0","plan","#0E9AA7","#D9463B"];
+  const fc=["match",["get","f"],"aanvraag","#E8871E","verleend","#2E9E6A","ingeschreven","#7C5CE0","open","#D6336C","plan","#0E9AA7","#D9463B"];
   map.addLayer({id:"items-halo",type:"circle",source:"items",filter:["all",["==",["get","f"],"aanvraag"],["==",["get","in"],1]],paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,12,16,20],"circle-color":"#E8871E","circle-opacity":.14}});
   map.addLayer({id:"items",type:"circle",source:"items",paint:{"circle-radius":["interpolate",["linear"],["zoom"],12,4.5,16,8],"circle-color":fc,"circle-stroke-color":dark?"#0E0E10":"#FFFFFF","circle-stroke-width":2,"circle-opacity":["case",["==",["get","in"],1],1,.3],"circle-stroke-opacity":["case",["==",["get","in"],1],1,.3]}});
   for(const l of ["items","plekken"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="")}
