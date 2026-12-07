@@ -1631,6 +1631,18 @@
 "datum": "2026-12-06",
 "url": "",
 "eerst": "2026-12-06"
+},
+"zaak:GU-Z2026-0072781": {
+"bron": "Gemeenteblad",
+"titel": "Verleende Omgevingsvergunning, het houden van een Vermaakje op 11 december voor restaurant Kovos, Brusselplein 5, 3541CH Utrecht, GU-Z2026-0072781",
+"adres": "Brusselplein 5, 3541CH Utrecht",
+"buurt": "Leidsche Rijn-Centrum",
+"lat": 52.09777727,
+"lon": 5.06337883,
+"fase": "verleend",
+"datum": "2026-12-07",
+"url": "https://zoek.officielebekendmakingen.nl/gmb-2026-567883.html",
+"eerst": "2026-12-07"
 }
 },
 "gezien": {
@@ -2036,7 +2048,8 @@
 "gmb-2025-540885": "2026-12-05",
 "gmb-2026-260459": "2026-12-05",
 "gmb-2025-528904": "2026-12-05",
-"oozo:9327260": "2026-12-06"
+"oozo:9327260": "2026-12-06",
+"gmb-2026-567883": "2026-12-07"
 },
 "osm": {
 "osm:n20986681": {
@@ -12668,5 +12681,5 @@
 }
 },
 "osm_datum": "2026-12-05",
-"bijgewerkt": "2026-12-06T16:37+01:00"
+"bijgewerkt": "2026-12-07T20:10+01:00"
 }
