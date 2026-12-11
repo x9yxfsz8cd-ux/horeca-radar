@@ -444,18 +444,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-160465.html",
 "eerst": "2026-02-19"
 },
-"zaak:GU-Z2025-0028160": {
-"bron": "Gemeenteblad",
-"titel": "Afgehandelde horecavergunning, Restaurant Slow; overname bestaande zaak, St.-Laurensdreef 27, 3565AJ Utrecht, GU-Z2025-0028160",
-"adres": "St.-Laurensdreef 27, 3565AJ Utrecht",
-"buurt": "Bedrijventerrein en omgeving",
-"lat": 52.12684735,
-"lon": 5.08911441,
-"fase": "verleend",
-"datum": "2025-12-10",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-538756.html",
-"eerst": "2025-12-10"
-},
 "zaak:GU-Z2026-0064663": {
 "bron": "Gemeenteblad",
 "titel": "Afgehandelde horecavergunning, Hudson Utrecht; overname bestaande zaak, Brusselplein 7-9, 3541CH Utrecht, GU-Z2026-0064663",
@@ -925,18 +913,6 @@
 "datum": "2026-08-17",
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-389143.html",
 "eerst": "2026-08-17"
-},
-"zaak:GU-Z2025-0019035": {
-"bron": "Gemeenteblad",
-"titel": "Verleende Omgevingsvergunning,  het vestigen van een lunchroom (horeca D2), Andesdreef 49, 3563GB Utrecht, GU-Z2025-0019035",
-"adres": "Andesdreef 49, 3563GB Utrecht",
-"buurt": "Vechtzoom-zuid",
-"lat": 52.11933532,
-"lon": 5.09938675,
-"fase": "verleend",
-"datum": "2025-12-10",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-538806.html",
-"eerst": "2025-12-10"
 },
 "zaak:GU-Z2026-0058273": {
 "bron": "Gemeenteblad",
@@ -1456,18 +1432,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-23332.html",
 "eerst": "2026-01-20"
 },
-"zaak:GU-Z2025-0023922": {
-"bron": "Gemeenteblad",
-"titel": "Afgehandelde horecavergunning, Aanhouden| Nieuwe onderneming Cupp, Burgemeester Reigerstraat 63, 3581KN Utrecht, GU-Z2025-0023922",
-"adres": "Burgemeester Reigerstraat 63-BS, 3581KN Utrecht",
-"buurt": "Oudwijk",
-"lat": 52.08901048,
-"lon": 5.13647959,
-"fase": "verleend",
-"datum": "2025-12-10",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-538738.html",
-"eerst": "2025-12-10"
-},
 "zaak:GU-Z2025-0029944": {
 "bron": "Gemeenteblad",
 "titel": "Afgehandelde horecavergunning, Aanhouden| The Grand Shuffle Utrecht B.V.; nieuwe onderneming, Rijnkade 5, 3511LC Utrecht, GU-Z2025-0029944",
@@ -1491,18 +1455,6 @@
 "datum": "2026-10-05",
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-464475.html",
 "eerst": "2026-10-05"
-},
-"zaak:GU-Z2025-0015363": {
-"bron": "Gemeenteblad",
-"titel": "Afgehandelde horecavergunning, Rose & Vanilla; nieuwe onderneming, Amsterdamsestraatweg 13, 3513AA Utrecht, GU-Z2025-0015363",
-"adres": "Amsterdamsestraatweg 13, 3513AA Utrecht",
-"buurt": "Pijlsweerd-Zuid",
-"lat": 52.09595797,
-"lon": 5.10899851,
-"fase": "verleend",
-"datum": "2025-12-10",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-538752.html",
-"eerst": "2025-12-10"
 },
 "zaak:GU-Z2025-0022275": {
 "bron": "Gemeenteblad",
@@ -1631,6 +1583,54 @@
 "datum": "2026-12-07",
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-567883.html",
 "eerst": "2026-12-07"
+},
+"osm:osm:n874368571": {
+"bron": "OpenStreetMap",
+"titel": "Crumble Crush · café",
+"adres": "Steenweg 3 Utrecht",
+"buurt": "",
+"lat": 52.090935,
+"lon": 5.119577,
+"fase": "open",
+"datum": "2026-12-11",
+"url": "https://www.openstreetmap.org/node/874368571",
+"eerst": "2026-12-11"
+},
+"osm:osm:n874402052": {
+"bron": "OpenStreetMap",
+"titel": "Knock Out Comedy Club · café",
+"adres": "Oudegracht 205 Utrecht",
+"buurt": "",
+"lat": 52.08826,
+"lon": 5.121176,
+"fase": "open",
+"datum": "2026-12-11",
+"url": "https://www.openstreetmap.org/node/874402052",
+"eerst": "2026-12-11"
+},
+"osm:osm:n4608205048": {
+"bron": "OpenStreetMap",
+"titel": "Rose & Vanilla · bakker",
+"adres": "Amsterdamsestraatweg 13 Utrecht",
+"buurt": "",
+"lat": 52.095958,
+"lon": 5.108999,
+"fase": "open",
+"datum": "2026-12-11",
+"url": "https://www.openstreetmap.org/node/4608205048",
+"eerst": "2026-12-11"
+},
+"osm:osm:n14480811510": {
+"bron": "OpenStreetMap",
+"titel": "WOWCRAB · restaurant",
+"adres": "Proostwetering 80 Utrecht",
+"buurt": "",
+"lat": 52.115388,
+"lon": 5.033819,
+"fase": "open",
+"datum": "2026-12-11",
+"url": "https://www.openstreetmap.org/node/14480811510",
+"eerst": "2026-12-11"
 }
 },
 "gezien": {
@@ -2146,7 +2146,39 @@
 "oozo:9331718": "2026-12-10",
 "oozo:9331504": "2026-12-10",
 "oozo:9331503": "2026-12-10",
-"oozo:9331172": "2026-12-10"
+"oozo:9331172": "2026-12-10",
+"oozo:9333194": "2026-12-11",
+"oozo:9332961": "2026-12-11",
+"oozo:9332250": "2026-12-11",
+"oozo:9333307": "2026-12-11",
+"oozo:9333351": "2026-12-11",
+"oozo:9331125": "2026-12-11",
+"oozo:9332522": "2026-12-11",
+"oozo:9333857": "2026-12-11",
+"oozo:9332714": "2026-12-11",
+"oozo:9332713": "2026-12-11",
+"oozo:9332403": "2026-12-11",
+"oozo:9332369": "2026-12-11",
+"oozo:9333135": "2026-12-11",
+"oozo:9332429": "2026-12-11",
+"oozo:9333153": "2026-12-11",
+"oozo:9333026": "2026-12-11",
+"oozo:9333503": "2026-12-11",
+"oozo:9333074": "2026-12-11",
+"oozo:9333399": "2026-12-11",
+"oozo:9333197": "2026-12-11",
+"oozo:9333824": "2026-12-11",
+"oozo:9333023": "2026-12-11",
+"oozo:9332540": "2026-12-11",
+"oozo:9332236": "2026-12-11",
+"oozo:9332763": "2026-12-11",
+"oozo:9333434": "2026-12-11",
+"oozo:9333413": "2026-12-11",
+"oozo:9333181": "2026-12-11",
+"oozo:9333151": "2026-12-11",
+"oozo:9332457": "2026-12-11",
+"oozo:9332291": "2026-12-11",
+"oozo:9330294": "2026-12-11"
 },
 "osm": {
 "osm:n20986681": {
@@ -2940,6 +2972,13 @@
 "lat": 52.089789,
 "lon": 5.122622
 },
+"osm:n874368571": {
+"n": "Crumble Crush",
+"s": "cafe",
+"a": "Steenweg 3",
+"lat": 52.090935,
+"lon": 5.119577
+},
 "osm:n874368579": {
 "n": "Copper Branch",
 "s": "cafe",
@@ -3086,6 +3125,13 @@
 "a": "Lijnmarkt 20",
 "lat": 52.089978,
 "lon": 5.120365
+},
+"osm:n874402052": {
+"n": "Knock Out Comedy Club",
+"s": "cafe",
+"a": "Oudegracht 205",
+"lat": 52.08826,
+"lon": 5.121176
 },
 "osm:n874402066": {
 "n": "Broodnodig",
@@ -3543,7 +3589,7 @@
 "lon": 5.135545
 },
 "osm:n1591093872": {
-"n": "Proeflokaal Donders",
+"n": "Insolence",
 "s": "restaurant",
 "a": "F.C. Dondersstraat 2",
 "lat": 52.095891,
@@ -5047,13 +5093,6 @@
 "lat": 52.096741,
 "lon": 5.106553
 },
-"osm:n2634055560": {
-"n": "Rose & Vanilla",
-"s": "bakery",
-"a": "Amsterdamsestraatweg 11",
-"lat": 52.095957,
-"lon": 5.108989
-},
 "osm:n2634057049": {
 "n": "Warung Tresno",
 "s": "restaurant",
@@ -5062,8 +5101,8 @@
 "lon": 5.108369
 },
 "osm:n2634058037": {
-"n": "DUBBEL / DWARS",
-"s": "cafe",
+"n": "Desi & Dutch",
+"s": "restaurant",
 "a": "Weerdsingel W.Z. 8",
 "lat": 52.095754,
 "lon": 5.109662
@@ -5601,7 +5640,7 @@
 "lon": 5.131703
 },
 "osm:n2672286743": {
-"n": "Fiore",
+"n": "No. 8",
 "s": "cafe",
 "a": "Nachtegaalstraat 8",
 "lat": 52.09285,
@@ -6040,13 +6079,6 @@
 "a": "Willem van Noortplein 4",
 "lat": 52.102145,
 "lon": 5.122888
-},
-"osm:n2701986289": {
-"n": "Stockholm Cafe",
-"s": "bar",
-"a": "Bemuurde Weerd Oostzijde 40",
-"lat": 52.098426,
-"lon": 5.114363
 },
 "osm:n2701987010": {
 "n": "Bakkerij Brandsma",
@@ -9100,6 +9132,13 @@
 "lat": 52.09352,
 "lon": 5.12066
 },
+"osm:n4608205048": {
+"n": "Rose & Vanilla",
+"s": "bakery",
+"a": "Amsterdamsestraatweg 13",
+"lat": 52.095958,
+"lon": 5.108999
+},
 "osm:n4614949501": {
 "n": "Water en Meel",
 "s": "bakery",
@@ -9110,7 +9149,7 @@
 "osm:n4663147090": {
 "n": "Speys eten en drinken",
 "s": "restaurant",
-"a": "",
+"a": "Veemarktplein 50",
 "lat": 52.085864,
 "lon": 5.104333
 },
@@ -9162,13 +9201,6 @@
 "a": "Brusselplein 191",
 "lat": 52.097433,
 "lon": 5.063093
-},
-"osm:n5003438792": {
-"n": "Krishna Vilas",
-"s": "restaurant",
-"a": "Kaatstraat 1",
-"lat": 52.098205,
-"lon": 5.112407
 },
 "osm:n5119186225": {
 "n": "Starbucks",
@@ -9264,7 +9296,7 @@
 "osm:n5546251811": {
 "n": "De Remise",
 "s": "cafe",
-"a": "",
+"a": "Maliebaanstation 16",
 "lat": 52.08697,
 "lon": 5.132206
 },
@@ -9386,13 +9418,6 @@
 "a": "Brusselplein 185",
 "lat": 52.097338,
 "lon": 5.063453
-},
-"osm:n5632857195": {
-"n": "Mevrouw Peer",
-"s": "restaurant",
-"a": "Eykmanlaan 1250",
-"lat": 52.112216,
-"lon": 5.136303
 },
 "osm:n5642316869": {
 "n": "Jazzmans Minnaert",
@@ -10395,26 +10420,12 @@
 "lat": 52.089638,
 "lon": 5.109473
 },
-"osm:n13359240912": {
-"n": "The Mobile Bar",
-"s": "cafe",
-"a": "",
-"lat": 52.098777,
-"lon": 5.11412
-},
 "osm:n13373469912": {
 "n": "Pleyn",
 "s": "restaurant",
 "a": "Jaarbeursplein 4",
 "lat": 52.088199,
 "lon": 5.106685
-},
-"osm:n13375096663": {
-"n": "Knock Out Comedy Club",
-"s": "cafe",
-"a": "",
-"lat": 52.088261,
-"lon": 5.121175
 },
 "osm:n13412764630": {
 "n": "Bocata",
@@ -10542,13 +10553,6 @@
 "lat": 52.097275,
 "lon": 5.099793
 },
-"osm:n14110607536": {
-"n": "Crumble Crush",
-"s": "cafe",
-"a": "",
-"lat": 52.090927,
-"lon": 5.119562
-},
 "osm:n14157767430": {
 "n": "Peuzel",
 "s": "restaurant",
@@ -10576,6 +10580,13 @@
 "a": "",
 "lat": 52.097779,
 "lon": 5.063346
+},
+"osm:n14480811510": {
+"n": "WOWCRAB",
+"s": "restaurant",
+"a": "Proostwetering 80",
+"lat": 52.115388,
+"lon": 5.033819
 },
 "osm:w257702342": {
 "n": "Lunet IV",
@@ -13915,8 +13926,332 @@
 "buurt": "Bedrijvengebied Papendorp",
 "eerst": "2026-12-10",
 "pad": "/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9330654/millfield-surgical-netherlands-b-v"
+},
+"9333194": {
+"naam": "Acorn Coöperatief U.A.",
+"branche": "",
+"adres": "Jaarbeursplein 6A, 3521AL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/hoog-catharijne-ns-en-jaarbeurs/9333194/acorn-cooperatief-u-a",
+"oid": "9333194",
+"lat": 52.08777925,
+"lon": 5.1068375,
+"buurt": "Hoog-Catharijne NS en Jaarbeurs",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/binnenstad/hoog-catharijne-ns-en-jaarbeurs/9333194/acorn-cooperatief-u-a"
+},
+"9332961": {
+"naam": "Cambiamo B.V.",
+"branche": "",
+"adres": "Hartingstraat 270, 3511HV Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/hooch-boulandt/9332961/cambiamo-b-v",
+"oid": "9332961",
+"lat": 52.08277806,
+"lon": 5.11885912,
+"buurt": "Hooch Boulandt",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/binnenstad/hooch-boulandt/9332961/cambiamo-b-v"
+},
+"9332250": {
+"naam": "Humaze Holding B.V.",
+"branche": "",
+"adres": "Herenstraat 6G, 3512KC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/nieuwegracht-oost/9332250/humaze-holding-b-v",
+"oid": "9332250",
+"lat": 52.08919735,
+"lon": 5.12496102,
+"buurt": "Nieuwegracht-Oost",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/binnenstad/nieuwegracht-oost/9332250/humaze-holding-b-v"
+},
+"9333307": {
+"naam": "Vereniging van Eigenaars Wildemanstraat 7/Oosterburgstraat 23 en 25 te Alkmaar",
+"branche": "",
+"adres": "Van Musschenbroekstraat 74, 3514XL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/tuinwijk-oost/9333307/vereniging-van-eigenaars-wildemanstraat-7-oosterburgstraat-23-en-25-te-alkmaar",
+"oid": "9333307",
+"lat": 52.10178706,
+"lon": 5.12340231,
+"buurt": "Tuinwijk-Oost",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/noordoost/tuinwijk-oost/9333307/vereniging-van-eigenaars-wildemanstraat-7-oosterburgstraat-23-en-25-te-alkmaar"
+},
+"9333351": {
+"naam": "Stichting Administratiekantoor Bob Investeert",
+"branche": "",
+"adres": "Maliebaan 80A, 3581CW Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/buiten-wittevrouwen/9333351/stichting-administratiekantoor-bob-investeert",
+"oid": "9333351",
+"lat": 52.09365974,
+"lon": 5.13627186,
+"buurt": "Buiten Wittevrouwen",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/oost/buiten-wittevrouwen/9333351/stichting-administratiekantoor-bob-investeert"
+},
+"9331125": {
+"naam": "Vereniging van Eigenaars Tolsteegsingel 20/20bis te Utrecht",
+"branche": "",
+"adres": "Tolsteegsingel 20-BS, 3582AE Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/abstede-tolsteegsingel-e-o/9331125/vereniging-van-eigenaars-tolsteegsingel-20-20bis-te-utrecht",
+"oid": "9331125",
+"lat": 52.08273811,
+"lon": 5.12703069,
+"buurt": "Abstede, Tolsteegsingel e.o.",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/oost/abstede-tolsteegsingel-e-o/9331125/vereniging-van-eigenaars-tolsteegsingel-20-20bis-te-utrecht"
+},
+"9332522": {
+"naam": "Lambiek II B.V.",
+"branche": "",
+"adres": "Stadhouderslaan 58, 3583JK Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9332522/lambiek-ii-b-v",
+"oid": "9332522",
+"lat": 52.08952154,
+"lon": 5.14415837,
+"buurt": "Wilhelminapark en omgeving",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9332522/lambiek-ii-b-v"
+},
+"9333857": {
+"naam": "Dutch Dental",
+"branche": "",
+"adres": "Eikstraat, 3581XJ Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/oudwijk/9333857/dutch-dental",
+"oid": "9333857",
+"lat": 52.08729457,
+"lon": 5.13328391,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/oost/oudwijk/9333857/dutch-dental"
+},
+"9332714": {
+"naam": "Visual Fabrika",
+"branche": "",
+"adres": "Van der Duijnstraat, 3581JW Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/oudwijk/9332714/visual-fabrika",
+"oid": "9332714",
+"lat": 52.08926119,
+"lon": 5.13780167,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/oost/oudwijk/9332714/visual-fabrika"
+},
+"9332713": {
+"naam": "TGG Holding B.V.",
+"branche": "",
+"adres": "Rocky Mountains 9, 3524XM Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/lunetten-zuid/9332713/tgg-holding-b-v",
+"oid": "9332713",
+"lat": 52.05883286,
+"lon": 5.13394146,
+"buurt": "Lunetten-Zuid",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/zuid/lunetten-zuid/9332713/tgg-holding-b-v"
+},
+"9332403": {
+"naam": "Blue Tulip",
+"branche": "",
+"adres": "Ruygenhoeklaan, 3523HH Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/nieuw-hoograven-noord/9332403/blue-tulip",
+"oid": "9332403",
+"lat": 52.07005964,
+"lon": 5.12640352,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/zuid/nieuw-hoograven-noord/9332403/blue-tulip"
+},
+"9332369": {
+"naam": "Dokter Jelmer",
+"branche": "",
+"adres": "Overwinningslaan, 3527BT Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-noord/9332369/dokter-jelmer",
+"oid": "9332369",
+"lat": 52.07639854,
+"lon": 5.09261819,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-noord/9332369/dokter-jelmer"
+},
+"9333135": {
+"naam": "Van der Pouw - Voor Gegrond Ontwikkelen",
+"branche": "",
+"adres": "Padangstraat, 3531TC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/west/lombok-west/9333135/van-der-pouw-voor-gegrond-ontwikkelen",
+"oid": "9333135",
+"lat": 52.09211258,
+"lon": 5.09371731,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/west/lombok-west/9333135/van-der-pouw-voor-gegrond-ontwikkelen"
+},
+"9332429": {
+"naam": "Erdo Maatwerk voor Interieur",
+"branche": "",
+"adres": "Bataviastraat, 3531XB Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/west/laan-van-nieuw-guinea-spinozaweg-e-o/9332429/erdo-maatwerk-voor-interieur",
+"oid": "9332429",
+"lat": 52.09340386,
+"lon": 5.08816005,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/west/laan-van-nieuw-guinea-spinozaweg-e-o/9332429/erdo-maatwerk-voor-interieur"
+},
+"9333153": {
+"naam": "Maraugeli B.V.",
+"branche": "",
+"adres": "Magnoliastraat 24, 3551GS Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/elegantierstraat-mariendaalstraat-en-omgeving/9333153/maraugeli-b-v",
+"oid": "9333153",
+"lat": 52.10324624,
+"lon": 5.09322412,
+"buurt": "Egelantierstraat, Mariëndaalstraat e.o.",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/noordwest/elegantierstraat-mariendaalstraat-en-omgeving/9333153/maraugeli-b-v"
+},
+"9333026": {
+"naam": "RJ Schram B.V.",
+"branche": "",
+"adres": "Knopstraat 41, 3551ES Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/2e-daalsebuurt-en-omgeving/9333026/rj-schram-b-v",
+"oid": "9333026",
+"lat": 52.1008583,
+"lon": 5.09725022,
+"buurt": "2e Daalsebuurt en omgeving",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/noordwest/2e-daalsebuurt-en-omgeving/9333026/rj-schram-b-v"
+},
+"9333503": {
+"naam": "CLK Multiservice",
+"branche": "",
+"adres": "Pahud de Mortangesdreef, 3562AH Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/neckardreef-en-omgeving/9333503/clk-multiservice",
+"oid": "9333503",
+"lat": 52.11905245,
+"lon": 5.12399675,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/overvecht/neckardreef-en-omgeving/9333503/clk-multiservice"
+},
+"9333074": {
+"naam": "HL koerier",
+"branche": "",
+"adres": "Santiagodreef, 3563VP Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333074/hl-koerier",
+"oid": "9333074",
+"lat": 52.11666944,
+"lon": 5.1007051,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333074/hl-koerier"
+},
+"9333399": {
+"naam": "Wiseloop",
+"branche": "",
+"adres": "Paranádreef, 3563WE Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333399/wiseloop",
+"oid": "9333399",
+"lat": 52.11531203,
+"lon": 5.10444162,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333399/wiseloop"
+},
+"9333197": {
+"naam": "KVL Holding B.V.",
+"branche": "",
+"adres": "Franciscusdreef, 3565AC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/bedrijventerrein-en-omgeving/9333197/kvl-holding-b-v",
+"oid": "9333197",
+"lat": 52.12404888,
+"lon": 5.09046345,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/overvecht/bedrijventerrein-en-omgeving/9333197/kvl-holding-b-v"
+},
+"9333824": {
+"naam": "Msemen&meer",
+"branche": "",
+"adres": "Kaap Hoorndreef, 3563AS Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333824/msemen-meer",
+"oid": "9333824",
+"lat": 52.1157301,
+"lon": 5.10774353,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/overvecht/vechtzoom-zuid/9333824/msemen-meer"
+},
+"9333023": {
+"naam": "PBI Holding Utrecht B.V.",
+"branche": "",
+"adres": "Argusvlinder 10, 3544DR Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/parkwijk-noord/9333023/pbi-holding-utrecht-b-v",
+"oid": "9333023",
+"lat": 52.09286753,
+"lon": 5.05920075,
+"buurt": "Parkwijk-Noord",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/leidsche-rijn/parkwijk-noord/9333023/pbi-holding-utrecht-b-v"
+},
+"9332540": {
+"naam": "A. Gilde Investments B.V.",
+"branche": "",
+"adres": "Prof. Jan Bronnerlaan 187, 3541AK Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/grauwaart/9332540/a-gilde-investments-b-v",
+"oid": "9332540",
+"lat": 52.09603303,
+"lon": 5.05946316,
+"buurt": "Grauwaart",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/leidsche-rijn/grauwaart/9332540/a-gilde-investments-b-v"
+},
+"9332236": {
+"naam": "Pand zonder plan B.V.",
+"branche": "",
+"adres": "Orteliuslaan 1000, 3528BD Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9332236/pand-zonder-plan-b-v",
+"oid": "9332236",
+"lat": 52.06717315,
+"lon": 5.08406636,
+"buurt": "Bedrijvengebied Papendorp",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9332236/pand-zonder-plan-b-v"
+},
+"9332763": {
+"naam": "Stichting 8 Mart",
+"branche": "",
+"adres": "Vallettapad 146, 3541DX Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9332763/stichting-8-mart",
+"oid": "9332763",
+"lat": 52.09469313,
+"lon": 5.06923377,
+"buurt": "Leidsche Rijn-Centrum",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9332763/stichting-8-mart"
+},
+"9333434": {
+"naam": "AEOY Dienstverlening",
+"branche": "",
+"adres": "Tweede Muntmeesterslaan, 3541GV Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/leeuwesteyn/9333434/aeoy-dienstverlening",
+"oid": "9333434",
+"lat": 52.09027907,
+"lon": 5.07547637,
+"buurt": "",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/leidsche-rijn/leeuwesteyn/9333434/aeoy-dienstverlening"
+},
+"9333151": {
+"naam": "SVS & More B.V.",
+"branche": "",
+"adres": "Nedereindseweg 503, 3546PM Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/vleuten-de-meern/rijnenburg/9333151/svs-more-b-v",
+"oid": "9333151",
+"lat": 52.04126166,
+"lon": 5.0625186,
+"buurt": "Rijnenburg",
+"eerst": "2026-12-11",
+"pad": "/bedrijven/utrecht/vleuten-de-meern/rijnenburg/9333151/svs-more-b-v"
 }
 },
-"osm_datum": "2026-12-05",
-"bijgewerkt": "2026-12-10T23:35+01:00"
+"osm_datum": "2026-12-11",
+"bijgewerkt": "2026-12-12T00:25+01:00"
 }
