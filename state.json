@@ -336,18 +336,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-89155.html",
 "eerst": "2026-02-26"
 },
-"zaak:GU-Z2025-0039223": {
-"bron": "Gemeenteblad",
-"titel": "Aanvraag omgevingsvergunning, het vestigen van een restaurant en het realiseren van een terras, Surinamestraat 5, 3531KH Utrecht, GU-Z2025-0039223",
-"adres": "Surinamestraat 5, 3531KH Utrecht",
-"buurt": "Laan van Nieuw-Guinea, Spinozaweg e.o.",
-"lat": 52.09399021,
-"lon": 5.09002569,
-"fase": "aanvraag",
-"datum": "2025-12-11",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-540789.html",
-"eerst": "2026-04-08"
-},
 "zaak:GU-Z2026-0069375": {
 "bron": "Gemeenteblad",
 "titel": "Aanvraag horecavergunning, Concordia House Exploitatie BV - D1 incl terras, Hotel, Short Stay, Zaalverhuur, Oudenoord 330-340, 3513EX Utrecht, GU-Z2026-0069375",
@@ -383,18 +371,6 @@
 "datum": "2026-02-24",
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-84552.html",
 "eerst": "2026-02-24"
-},
-"zaak:GU-Z2025-0027225": {
-"bron": "Gemeenteblad",
-"titel": "Verleende Omgevingsvergunning, verlengen van horeca D3 met terras en zakelijke dienstverlening tot 18 aug2028, Joseph Haydnlaan 2, 3533AE Utrecht, GU-Z2025-0027225",
-"adres": "Joseph Haydnlaan 2A, 3533AE Utrecht",
-"buurt": "Halve Maan-Zuid",
-"lat": 52.08263502,
-"lon": 5.08381927,
-"fase": "verleend",
-"datum": "2025-12-11",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-539449.html",
-"eerst": "2025-12-11"
 },
 "zaak:GU-Z2026-0050374": {
 "bron": "Gemeenteblad",
@@ -1504,20 +1480,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-564294.html",
 "eerst": "2026-12-03"
 },
-"zaak:gmb-2025-528888": {
-"bron": "Gemeenteblad",
-"titel": "Vaststelling wijziging TAM-omgevingsplan Nieuwe Vaart Vleuten",
-"adres": "Nieuwe Vaart, Vleuten",
-"buurt": "Nieuwe Vaart",
-"lat": 52.10787478,
-"lon": 5.01006152,
-"fase": "plan",
-"datum": "2025-12-11",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-528888.html",
-"eerst": "2025-12-11",
-"richting": "genoemd",
-"uitleg": ""
-},
 "zaak:gmb-2026-249420": {
 "bron": "Gemeenteblad",
 "titel": "Vaststelling wijziging TAM-omgevingsplan Briljantlaan 11-15",
@@ -1531,20 +1493,6 @@
 "eerst": "2026-05-28",
 "richting": "genoemd",
 "uitleg": ""
-},
-"zaak:gmb-2025-540885": {
-"bron": "Gemeenteblad",
-"titel": "Ontwerpwijziging TAM- omgevingsplan Herontwikkeling voormalige Wolvenpleingevangenis, ontwerp-omgevingsvergunningen voor het (technisch) bouwen en rijksmonumentenactiviteit",
-"adres": "Wolvenplein, Utrecht",
-"buurt": "Wolvenplein",
-"lat": 52.09661278,
-"lon": 5.1252512,
-"fase": "plan",
-"datum": "2025-12-11",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-540885.html",
-"eerst": "2025-12-11",
-"richting": "meer",
-"uitleg": "de voormalige Wolvenpleingevangenis mogelijk te maken. In de voormalige gevangenis komen een hotel met 50 kamers, 10 appartementen voor tijdelijk verblijf, horeca, werkplekken en een buurtvoorziening. Daarnaast zijn maximaal 36 woningen toegestaan waarvan tenm"
 },
 "zaak:gmb-2026-260459": {
 "bron": "Gemeenteblad",
@@ -1631,6 +1579,18 @@
 "datum": "2026-12-11",
 "url": "https://www.openstreetmap.org/node/14480811510",
 "eerst": "2026-12-11"
+},
+"kvk:9321027": {
+"bron": "KvK (Oozo)",
+"titel": "Sorcery Salon · Kappers- en barbiersactiviteiten",
+"adres": "Oudegracht, 3511AC Utrecht",
+"buurt": "",
+"lat": 52.09511584,
+"lon": 5.11627338,
+"fase": "ingeschreven",
+"datum": "2026-12-12",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/wijk-c/9321027/sorcery-salon",
+"eerst": "2026-12-05"
 }
 },
 "gezien": {
@@ -2178,7 +2138,40 @@
 "oozo:9333151": "2026-12-11",
 "oozo:9332457": "2026-12-11",
 "oozo:9332291": "2026-12-11",
-"oozo:9330294": "2026-12-11"
+"oozo:9330294": "2026-12-11",
+"oozo:9335166": "2026-12-12",
+"oozo:9335068": "2026-12-12",
+"oozo:9334146": "2026-12-12",
+"oozo:9334854": "2026-12-12",
+"oozo:9334161": "2026-12-12",
+"oozo:9334795": "2026-12-12",
+"oozo:9334078": "2026-12-12",
+"oozo:9334070": "2026-12-12",
+"oozo:9334921": "2026-12-12",
+"oozo:9334926": "2026-12-12",
+"oozo:9334905": "2026-12-12",
+"oozo:9334715": "2026-12-12",
+"oozo:9334848": "2026-12-12",
+"oozo:9334864": "2026-12-12",
+"oozo:9334917": "2026-12-12",
+"oozo:9334392": "2026-12-12",
+"oozo:9334890": "2026-12-12",
+"oozo:9334381": "2026-12-12",
+"oozo:9334763": "2026-12-12",
+"oozo:9334884": "2026-12-12",
+"oozo:9334153": "2026-12-12",
+"oozo:9333991": "2026-12-12",
+"oozo:9333981": "2026-12-12",
+"oozo:9334803": "2026-12-12",
+"oozo:9335165": "2026-12-12",
+"oozo:9334914": "2026-12-12",
+"oozo:9334285": "2026-12-12",
+"oozo:9333979": "2026-12-12",
+"oozo:9334280": "2026-12-12",
+"oozo:9334494": "2026-12-12",
+"oozo:9334868": "2026-12-12",
+"oozo:9334998": "2026-12-12",
+"oozo:9334047": "2026-12-12"
 },
 "osm": {
 "osm:n20986681": {
@@ -10759,30 +10752,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/binnenstad/lange-elisabethstraat-mariaplaats-en-omgeving/9321653/nivas-digital-b-v"
 },
-"9321196": {
-"naam": "NIVAS Holding B.V.",
-"branche": "",
-"adres": "Hekelsteeg 4, 3511AK Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/lange-elisabethstraat-mariaplaats-en-omgeving/9321196/nivas-holding-b-v",
-"oid": "9321196",
-"lat": 52.09132385,
-"lon": 5.11870954,
-"buurt": "Lange Elisabethstraat, Mariaplaats en omgeving",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/binnenstad/lange-elisabethstraat-mariaplaats-en-omgeving/9321196/nivas-holding-b-v"
-},
-"9321027": {
-"naam": "Sorcery Salon",
-"branche": "",
-"adres": "Oudegracht, 3511AC Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/wijk-c/9321027/sorcery-salon",
-"oid": "9321027",
-"lat": 52.09511584,
-"lon": 5.11627338,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/binnenstad/wijk-c/9321027/sorcery-salon"
-},
 "9320581": {
 "naam": "Bureau voor Onderbouwde Selectie B.V.",
 "branche": "",
@@ -10842,18 +10811,6 @@
 "buurt": "Lange Elisabethstraat, Mariaplaats en omgeving",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/binnenstad/lange-elisabethstraat-mariaplaats-en-omgeving/9322567/xin-chao-utrecht"
-},
-"9318854": {
-"naam": "Dutch Boat Company B.V.",
-"branche": "",
-"adres": "Vaartsestraat 240, 3511TG Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/bleekstraat-en-omgeving/9318854/dutch-boat-company-b-v",
-"oid": "9318854",
-"lat": 52.07917466,
-"lon": 5.12218953,
-"buurt": "Bleekstraat en omgeving",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/binnenstad/bleekstraat-en-omgeving/9318854/dutch-boat-company-b-v"
 },
 "9318321": {
 "naam": "Jamin Beheer B.V.",
@@ -11083,18 +11040,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/noordoost/zeeheldenbuurt-hengeveldstraat-en-omgeving/9317300/duinkerken-3-b-v"
 },
-"9317112": {
-"naam": "Holland Servicehub B.V.",
-"branche": "",
-"adres": "Nieuwe Keizersgracht 13, 3514TX Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/vogelenbuurt/9317112/holland-servicehub-b-v",
-"oid": "9317112",
-"lat": 52.10005947,
-"lon": 5.11662654,
-"buurt": "Vogelenbuurt",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/noordoost/vogelenbuurt/9317112/holland-servicehub-b-v"
-},
 "9316852": {
 "naam": "GainOwner",
 "branche": "",
@@ -11215,30 +11160,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/oost/rubenslaan-en-omgeving/9324885/maxheeman"
 },
-"9323788": {
-"naam": "Amber Paffen Illustratie & Ontwerp",
-"branche": "",
-"adres": "Burgemeester Fockema Andreaeplein, 3582LE Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/oost/rubenslaan-en-omgeving/9323788/amber-paffen-illustratie-ontwerp",
-"oid": "9323788",
-"lat": 52.08057072,
-"lon": 5.13669809,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/oost/rubenslaan-en-omgeving/9323788/amber-paffen-illustratie-ontwerp"
-},
-"9323709": {
-"naam": "Bureau Stef",
-"branche": "",
-"adres": "Johan Willem Frisostraat, 3583JS Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9323709/bureau-stef",
-"oid": "9323709",
-"lat": 52.09107789,
-"lon": 5.14303256,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9323709/bureau-stef"
-},
 "9323366": {
 "naam": "Harm van der Vossen",
 "branche": "",
@@ -11335,18 +11256,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/oost/watervogelbuurt/9319975/de-werfgenoten"
 },
-"9320045": {
-"naam": "Lichtenauer B.V.",
-"branche": "",
-"adres": "Emmalaan 33, 3581HP Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9320045/lichtenauer-b-v",
-"oid": "9320045",
-"lat": 52.09275365,
-"lon": 5.14035334,
-"buurt": "Wilhelminapark en omgeving",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/oost/wilhelminapark-en-omgeving/9320045/lichtenauer-b-v"
-},
 "9323608": {
 "naam": "LogicStead Engineering",
 "branche": "",
@@ -11358,18 +11267,6 @@
 "buurt": "",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuid/lunetten-zuid/9323608/logicstead-engineering"
-},
-"9325712": {
-"naam": "VKR elite",
-"branche": "",
-"adres": "Meervalstraat, 3525TM Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/oud-hoograven-zuid/9325712/vkr-elite",
-"oid": "9325712",
-"lat": 52.06584573,
-"lon": 5.11644676,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuid/oud-hoograven-zuid/9325712/vkr-elite"
 },
 "9324825": {
 "naam": "DENHARTOG planlogisch",
@@ -11407,18 +11304,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuid/nieuw-hoograven-noord/9322228/thiqi"
 },
-"9321890": {
-"naam": "ImTy",
-"branche": "",
-"adres": "Ameland, 3524AN Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/lunetten-noord/9321890/imty",
-"oid": "9321890",
-"lat": 52.06796705,
-"lon": 5.13759843,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuid/lunetten-noord/9321890/imty"
-},
 "9325605": {
 "naam": "Truepoint Construction",
 "branche": "",
@@ -11442,18 +11327,6 @@
 "buurt": "",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuid/nieuw-hoograven-zuid/9316465/24-uur-service-sleepdienst-rnr"
-},
-"9316995": {
-"naam": "Yanijn Rivier",
-"branche": "",
-"adres": "Ravenoord, 3523DB Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/tolsteeg-en-rotsoord/9316995/yanijn-rivier",
-"oid": "9316995",
-"lat": 52.07583274,
-"lon": 5.12166355,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuid/tolsteeg-en-rotsoord/9316995/yanijn-rivier"
 },
 "9315658": {
 "naam": "Mission Relearn B.V.",
@@ -11551,18 +11424,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuid/lunetten-zuid/9308480/meru-bike"
 },
-"9308395": {
-"naam": "Soraya Oukil Advocatuur B.V.",
-"branche": "Activiteiten van advocaten, bewindvoerders en curatoren",
-"adres": "'t Goylaan 13, 3525AA Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuid/oud-hoograven-zuid/9308395/soraya-oukil-advocatuur-b-v",
-"oid": "9308395",
-"lat": 52.06645192,
-"lon": 5.11691056,
-"buurt": "Oud Hoograven-Zuid",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuid/oud-hoograven-zuid/9308395/soraya-oukil-advocatuur-b-v"
-},
 "9307552": {
 "naam": "Tiziri Advocatuur B.V.",
 "branche": "",
@@ -11610,18 +11471,6 @@
 "buurt": "",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-noord/9327132/saila-cares"
-},
-"9326314": {
-"naam": "Eayni",
-"branche": "",
-"adres": "Ru Parélaan, 3527LJ Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/transwijk-noord/9326314/eayni",
-"oid": "9326314",
-"lat": 52.07771338,
-"lon": 5.10523606,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuidwest/transwijk-noord/9326314/eayni"
 },
 "9325628": {
 "naam": "Sellcare",
@@ -11671,18 +11520,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuidwest/transwijk-zuid/9325925/vantex-b-v"
 },
-"9325882": {
-"naam": "Ever United B.V.",
-"branche": "",
-"adres": "Europaplein 252, 3526WE Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/transwijk-zuid/9325882/ever-united-b-v",
-"oid": "9325882",
-"lat": 52.0677243,
-"lon": 5.10797228,
-"buurt": "Transwijk-Zuid",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuidwest/transwijk-zuid/9325882/ever-united-b-v"
-},
 "9324005": {
 "naam": "Rue du Paradis B.V.",
 "branche": "",
@@ -11694,18 +11531,6 @@
 "buurt": "Rivierenwijk",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/zuidwest/rivierenwijk/9324005/rue-du-paradis-b-v"
-},
-"9323959": {
-"naam": "SJ Media Productions",
-"branche": "",
-"adres": "Livingstonelaan, 3526JV Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9323959/sj-media-productions",
-"oid": "9323959",
-"lat": 52.06664379,
-"lon": 5.10318056,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9323959/sj-media-productions"
 },
 "9323295": {
 "naam": "SIDI Dienstverlening",
@@ -12018,18 +11843,6 @@
 "buurt": "Bedrijventerrein Lageweide",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/west/bedrijventerrein-lageweide/9315730/vereniging-van-eigenaars-de-pastorie-te-uithoorn"
-},
-"9315568": {
-"naam": "Multi Media B.V.",
-"branche": "",
-"adres": "Computerweg 22, 3542DR Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/west/bedrijventerrein-lageweide/9315568/multi-media-b-v",
-"oid": "9315568",
-"lat": 52.12747752,
-"lon": 5.04563271,
-"buurt": "Bedrijventerrein Lageweide",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/west/bedrijventerrein-lageweide/9315568/multi-media-b-v"
 },
 "9314798": {
 "naam": "Multi Media Holding B.V.",
@@ -12367,18 +12180,6 @@
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/overvecht/wolga-en-donaudreef-en-omgeving/9322516/chantal-brands"
 },
-"9318972": {
-"naam": "Beyond her",
-"branche": "",
-"adres": "Dorbeendreef, 3561KD Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9318972/beyond-her",
-"oid": "9318972",
-"lat": 52.1117756,
-"lon": 5.11496187,
-"buurt": "",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9318972/beyond-her"
-},
 "9317591": {
 "naam": "OA Elektrotechniek",
 "branche": "",
@@ -12690,18 +12491,6 @@
 "buurt": "Leidsche Rijn-Centrum",
 "eerst": "2026-12-05",
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9322677/d-optometrie-b-v"
-},
-"9322413": {
-"naam": "De Smidt Holding B.V.",
-"branche": "",
-"adres": "Brusselplein 117, 3541CH Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9322413/de-smidt-holding-b-v",
-"oid": "9322413",
-"lat": 52.09788055,
-"lon": 5.06554503,
-"buurt": "Leidsche Rijn-Centrum",
-"eerst": "2026-12-05",
-"pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9322413/de-smidt-holding-b-v"
 },
 "9321662": {
 "naam": "Nadim transport",
@@ -14250,8 +14039,356 @@
 "buurt": "Rijnenburg",
 "eerst": "2026-12-11",
 "pad": "/bedrijven/utrecht/vleuten-de-meern/rijnenburg/9333151/svs-more-b-v"
+},
+"9335166": {
+"naam": "OPH Management B.V.",
+"branche": "",
+"adres": "Stationsstraat 154, 3511EK Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/hoog-catharijne-ns-en-jaarbeurs/9335166/oph-management-b-v",
+"oid": "9335166",
+"lat": 52.0910823,
+"lon": 5.11186473,
+"buurt": "Hoog-Catharijne NS en Jaarbeurs",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/binnenstad/hoog-catharijne-ns-en-jaarbeurs/9335166/oph-management-b-v"
+},
+"9335068": {
+"naam": "LvdB Projects",
+"branche": "",
+"adres": "Nieuwegracht, 3512LL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/lange-nieuwstraat-en-omgeving/9335068/lvdb-projects",
+"oid": "9335068",
+"lat": 52.08584662,
+"lon": 5.12670447,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/binnenstad/lange-nieuwstraat-en-omgeving/9335068/lvdb-projects"
+},
+"9334146": {
+"naam": "Neude 35 Business",
+"branche": "",
+"adres": "Neude, 3512AG Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/domplein-neude-janskerkhof/9334146/neude-35-business",
+"oid": "9334146",
+"lat": 52.09272105,
+"lon": 5.11866342,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/binnenstad/domplein-neude-janskerkhof/9334146/neude-35-business"
+},
+"9334854": {
+"naam": "Hesberg Consultancy B.V.",
+"branche": "",
+"adres": "Loeff Berchmakerstraat 19, 3512TC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/breedstraat-en-plompetorengracht-en-omgeving/9334854/hesberg-consultancy-b-v",
+"oid": "9334854",
+"lat": 52.09454173,
+"lon": 5.11827747,
+"buurt": "Breedstraat en Plompetorengracht en omgeving",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/binnenstad/breedstraat-en-plompetorengracht-en-omgeving/9334854/hesberg-consultancy-b-v"
+},
+"9334161": {
+"naam": "Kukel Holding B.V.",
+"branche": "",
+"adres": "Loeff Berchmakerstraat 19, 3512TC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/breedstraat-en-plompetorengracht-en-omgeving/9334161/kukel-holding-b-v",
+"oid": "9334161",
+"lat": 52.09454173,
+"lon": 5.11827747,
+"buurt": "Breedstraat en Plompetorengracht en omgeving",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/binnenstad/breedstraat-en-plompetorengracht-en-omgeving/9334161/kukel-holding-b-v"
+},
+"9334795": {
+"naam": "Humboldt B.V.",
+"branche": "",
+"adres": "Hooghiemstraplein 118, 3514AZ Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/tuinwijk-oost/9334795/humboldt-b-v",
+"oid": "9334795",
+"lat": 52.09865624,
+"lon": 5.12491728,
+"buurt": "Tuinwijk-Oost",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordoost/tuinwijk-oost/9334795/humboldt-b-v"
+},
+"9334078": {
+"naam": "Vereniging van Eigenaars Gebouw Lauwerecht 69A tot en met 69D te Utrecht",
+"branche": "",
+"adres": "Lauwerecht 69, 3515GN Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/lauwerecht/9334078/vereniging-van-eigenaars-gebouw-lauwerecht-69a-tot-en-met-69d-te-utrecht",
+"oid": "9334078",
+"lat": 52.10157801,
+"lon": 5.11273908,
+"buurt": "Lauwerecht",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordoost/lauwerecht/9334078/vereniging-van-eigenaars-gebouw-lauwerecht-69a-tot-en-met-69d-te-utrecht"
+},
+"9334070": {
+"naam": "Vereniging van Eigenaars Lauwerecht 71 en 71A tot en met 71D te Utrecht",
+"branche": "",
+"adres": "Lauwerecht 71, 3515GN Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/lauwerecht/9334070/vereniging-van-eigenaars-lauwerecht-71-en-71a-tot-en-met-71d-te-utrecht",
+"oid": "9334070",
+"lat": 52.10155863,
+"lon": 5.11273641,
+"buurt": "Lauwerecht",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordoost/lauwerecht/9334070/vereniging-van-eigenaars-lauwerecht-71-en-71a-tot-en-met-71d-te-utrecht"
+},
+"9334921": {
+"naam": "AVW Legal",
+"branche": "",
+"adres": "Havikstraat, 3514TR Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/vogelenbuurt/9334921/avw-legal",
+"oid": "9334921",
+"lat": 52.0996034,
+"lon": 5.12007938,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordoost/vogelenbuurt/9334921/avw-legal"
+},
+"9334926": {
+"naam": "Stichting Administratiekantoor Brecheisen Groep",
+"branche": "",
+"adres": "Maliebaan 2B, 3581CM Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/buiten-wittevrouwen/9334926/stichting-administratiekantoor-brecheisen-groep",
+"oid": "9334926",
+"lat": 52.08974975,
+"lon": 5.13050418,
+"buurt": "Buiten Wittevrouwen",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/oost/buiten-wittevrouwen/9334926/stichting-administratiekantoor-brecheisen-groep"
+},
+"9334905": {
+"naam": "Absolu Vertrouwenspersonen B.V.",
+"branche": "",
+"adres": "Van Hogendorpstraat 19A, 3581KB Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/oudwijk/9334905/absolu-vertrouwenspersonen-b-v",
+"oid": "9334905",
+"lat": 52.08963001,
+"lon": 5.13867514,
+"buurt": "Oudwijk",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/oost/oudwijk/9334905/absolu-vertrouwenspersonen-b-v"
+},
+"9334715": {
+"naam": "La Casita Dog Training",
+"branche": "",
+"adres": "Markstraat, 3582KL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/oost/abstede-tolsteegsingel-e-o/9334715/la-casita-dog-training",
+"oid": "9334715",
+"lat": 52.08356919,
+"lon": 5.13823234,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/oost/abstede-tolsteegsingel-e-o/9334715/la-casita-dog-training"
+},
+"9334848": {
+"naam": "Zorg bij Nesrine",
+"branche": "",
+"adres": "Rooseveltlaan, 3526BP Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334848/zorg-bij-nesrine",
+"oid": "9334848",
+"lat": 52.06535837,
+"lon": 5.09545638,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334848/zorg-bij-nesrine"
+},
+"9334864": {
+"naam": "Rosies B.V.",
+"branche": "",
+"adres": "Bernadottelaan 13, 3527GA Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-noord/9334864/rosies-b-v",
+"oid": "9334864",
+"lat": 52.07550043,
+"lon": 5.09332866,
+"buurt": "Kanaleneiland-Noord",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-noord/9334864/rosies-b-v"
+},
+"9334917": {
+"naam": "BR0.0%",
+"branche": "",
+"adres": "Rooseveltlaan, 3526BJ Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334917/br0-0",
+"oid": "9334917",
+"lat": 52.06858302,
+"lon": 5.09247599,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334917/br0-0"
+},
+"9334392": {
+"naam": "Kleine Wereld – Mały Świat",
+"branche": "",
+"adres": "Afrikalaan, 3526VK Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334392/kleine-wereld-ma-y-swiat",
+"oid": "9334392",
+"lat": 52.07056187,
+"lon": 5.09638389,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/zuidwest/kanaleneiland-zuid/9334392/kleine-wereld-ma-y-swiat"
+},
+"9334890": {
+"naam": "MLOM Group B.V.",
+"branche": "",
+"adres": "Zonnebaan 40, 3542EG Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/west/bedrijventerrein-lageweide/9334890/mlom-group-b-v",
+"oid": "9334890",
+"lat": 52.11872325,
+"lon": 5.03962754,
+"buurt": "Bedrijventerrein Lageweide",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/west/bedrijventerrein-lageweide/9334890/mlom-group-b-v"
+},
+"9334381": {
+"naam": "FAN PLATFORM",
+"branche": "",
+"adres": "Abel Tasmanstraat, 3531GR Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/west/lombok-west/9334381/fan-platform",
+"oid": "9334381",
+"lat": 52.08874213,
+"lon": 5.0953936,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/west/lombok-west/9334381/fan-platform"
+},
+"9334763": {
+"naam": "IMX EXPRESS",
+"branche": "",
+"adres": "Prof. Kohnstammstraat, 3555WL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/zuilen-noord/9334763/imx-express",
+"oid": "9334763",
+"lat": 52.11939403,
+"lon": 5.07215088,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordwest/zuilen-noord/9334763/imx-express"
+},
+"9334884": {
+"naam": "RA Cares",
+"branche": "",
+"adres": "Zwanenvechtlaan, 3554GP Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/schaakbuurt-en-omgeving/9334884/ra-cares",
+"oid": "9334884",
+"lat": 52.11565742,
+"lon": 5.09090867,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordwest/schaakbuurt-en-omgeving/9334884/ra-cares"
+},
+"9334153": {
+"naam": "Amin Commercial",
+"branche": "",
+"adres": "Cornelis Dirkszstraat, 3554VP Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/noordwest/geuzenwijk/9334153/amin-commercial",
+"oid": "9334153",
+"lat": 52.11261147,
+"lon": 5.09579718,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/noordwest/geuzenwijk/9334153/amin-commercial"
+},
+"9333991": {
+"naam": "United Xpress Logistics B.V.",
+"branche": "",
+"adres": "Franciscusdreef, 3565AC Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/bedrijventerrein-en-omgeving/9333991/united-xpress-logistics-b-v",
+"oid": "9333991",
+"lat": 52.12404888,
+"lon": 5.09046345,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/overvecht/bedrijventerrein-en-omgeving/9333991/united-xpress-logistics-b-v"
+},
+"9333981": {
+"naam": "BSO Rijnhoek B.V.",
+"branche": "",
+"adres": "Hildebranddreef 37, 3561VD Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9333981/bso-rijnhoek-b-v",
+"oid": "9333981",
+"lat": 52.11001842,
+"lon": 5.1138624,
+"buurt": "Taag- en Rubicondreef en omgeving",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9333981/bso-rijnhoek-b-v"
+},
+"9334803": {
+"naam": "Collegent",
+"branche": "",
+"adres": "St.-Maartendreef, 3564TM Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/tigrisdreef-en-omgeving/9334803/collegent",
+"oid": "9334803",
+"lat": 52.1236077,
+"lon": 5.09863066,
+"buurt": "",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/overvecht/tigrisdreef-en-omgeving/9334803/collegent"
+},
+"9335165": {
+"naam": "LND Capital B.V.",
+"branche": "",
+"adres": "Jazzboulevard 40, 3543EA Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/terwijde-oost/9335165/lnd-capital-b-v",
+"oid": "9335165",
+"lat": 52.10223907,
+"lon": 5.04631916,
+"buurt": "Terwijde-Oost",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/leidsche-rijn/terwijde-oost/9335165/lnd-capital-b-v"
+},
+"9334914": {
+"naam": "Chrysander B.V.",
+"branche": "",
+"adres": "Klifrakplantsoen 112, 3544RB Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/langerak/9334914/chrysander-b-v",
+"oid": "9334914",
+"lat": 52.08437711,
+"lon": 5.05757451,
+"buurt": "Langerak",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/leidsche-rijn/langerak/9334914/chrysander-b-v"
+},
+"9334285": {
+"naam": "ZIGNO HOLDING B.V.",
+"branche": "",
+"adres": "Centrumboulevard 151, 3541DK Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9334285/zigno-holding-b-v",
+"oid": "9334285",
+"lat": 52.09455101,
+"lon": 5.06514435,
+"buurt": "Leidsche Rijn-Centrum",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9334285/zigno-holding-b-v"
+},
+"9333979": {
+"naam": "Finantri B.V. i.o.",
+"branche": "",
+"adres": "Aldo van Eyckplantsoen 63, 3544LD Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/het-zand-west/9333979/finantri-b-v-i-o",
+"oid": "9333979",
+"lat": 52.09394762,
+"lon": 5.04191693,
+"buurt": "Het Zand-West",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/leidsche-rijn/het-zand-west/9333979/finantri-b-v-i-o"
+},
+"9334280": {
+"naam": "PBI Techniek B.V.",
+"branche": "",
+"adres": "Argusvlinder 10, 3544DR Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/parkwijk-noord/9334280/pbi-techniek-b-v",
+"oid": "9334280",
+"lat": 52.09286753,
+"lon": 5.05920075,
+"buurt": "Parkwijk-Noord",
+"eerst": "2026-12-12",
+"pad": "/bedrijven/utrecht/leidsche-rijn/parkwijk-noord/9334280/pbi-techniek-b-v"
 }
 },
 "osm_datum": "2026-12-11",
-"bijgewerkt": "2026-12-12T00:25+01:00"
+"bijgewerkt": "2026-12-12T23:13+01:00"
 }
