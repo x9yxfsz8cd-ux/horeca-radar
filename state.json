@@ -2171,7 +2171,9 @@
 "oozo:9334494": "2026-12-12",
 "oozo:9334868": "2026-12-12",
 "oozo:9334998": "2026-12-12",
-"oozo:9334047": "2026-12-12"
+"oozo:9334047": "2026-12-12",
+"oozo:9335293": "2026-12-13",
+"oozo:9335306": "2026-12-13"
 },
 "osm": {
 "osm:n20986681": {
@@ -14387,8 +14389,32 @@
 "buurt": "Parkwijk-Noord",
 "eerst": "2026-12-12",
 "pad": "/bedrijven/utrecht/leidsche-rijn/parkwijk-noord/9334280/pbi-techniek-b-v"
+},
+"9335293": {
+"naam": "Novares Beheer B.V.",
+"branche": "",
+"adres": "Maarssenbroeksedijk 11A, 3542DL Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/west/bedrijventerrein-lageweide/9335293/novares-beheer-b-v",
+"oid": "9335293",
+"lat": 52.12236852,
+"lon": 5.04287484,
+"buurt": "Bedrijventerrein Lageweide",
+"eerst": "2026-12-13",
+"pad": "/bedrijven/utrecht/west/bedrijventerrein-lageweide/9335293/novares-beheer-b-v"
+},
+"9335306": {
+"naam": "Mathivel B.V.",
+"branche": "",
+"adres": "Hickorylaan 312, 3545CT Utrecht",
+"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/rijnvliet/9335306/mathivel-b-v",
+"oid": "9335306",
+"lat": 52.07637676,
+"lon": 5.07125362,
+"buurt": "Rijnvliet",
+"eerst": "2026-12-13",
+"pad": "/bedrijven/utrecht/leidsche-rijn/rijnvliet/9335306/mathivel-b-v"
 }
 },
 "osm_datum": "2026-12-11",
-"bijgewerkt": "2026-12-12T23:13+01:00"
+"bijgewerkt": "2026-12-13T22:28+01:00"
 }
