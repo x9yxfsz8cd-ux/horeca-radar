@@ -1591,6 +1591,30 @@
 "datum": "2026-12-12",
 "url": "https://www.oozo.nl/bedrijven/utrecht/binnenstad/wijk-c/9321027/sorcery-salon",
 "eerst": "2026-12-05"
+},
+"osm:osm:n1824871807": {
+"bron": "OpenStreetMap",
+"titel": "Nami · restaurant",
+"adres": "Vredenburg 36 Utrecht",
+"buurt": "",
+"lat": 52.093068,
+"lon": 5.112589,
+"fase": "open",
+"datum": "2026-12-15",
+"url": "https://www.openstreetmap.org/node/1824871807",
+"eerst": "2026-12-15"
+},
+"osm:osm:n4583148464": {
+"bron": "OpenStreetMap",
+"titel": "Chai cafe · café",
+"adres": "Hammarskjöldhof 46 Utrecht",
+"buurt": "",
+"lat": 52.074374,
+"lon": 5.095339,
+"fase": "open",
+"datum": "2026-12-15",
+"url": "https://www.openstreetmap.org/node/4583148464",
+"eerst": "2026-12-15"
 }
 },
 "gezien": {
@@ -4018,7 +4042,7 @@
 "lon": 5.112928
 },
 "osm:n1800408620": {
-"n": "WOK!",
+"n": "Urban Asian",
 "s": "restaurant",
 "a": "Vredenburg 25",
 "lat": 52.093187,
@@ -4065,6 +4089,13 @@
 "a": "Leidsekade 26",
 "lat": 52.090719,
 "lon": 5.104368
+},
+"osm:n1824871807": {
+"n": "Nami",
+"s": "restaurant",
+"a": "Vredenburg 36",
+"lat": 52.093068,
+"lon": 5.112589
 },
 "osm:n1826204862": {
 "n": "Chupitos Shooter Bar",
@@ -9092,6 +9123,13 @@
 "lat": 52.074363,
 "lon": 5.120344
 },
+"osm:n4583148464": {
+"n": "Chai cafe",
+"s": "cafe",
+"a": "Hammarskjöldhof 46",
+"lat": 52.074374,
+"lon": 5.095339
+},
 "osm:n4583242374": {
 "n": "Hoeve Wielrevelt",
 "s": "cafe",
@@ -10295,13 +10333,6 @@
 "a": "Vredenburgpassage 10",
 "lat": 52.091639,
 "lon": 5.113282
-},
-"osm:n12845162818": {
-"n": "Annavilaas",
-"s": "restaurant",
-"a": "",
-"lat": 52.09309,
-"lon": 5.112711
 },
 "osm:n12898672344": {
 "n": "Can's Buns",
@@ -12638,18 +12669,6 @@
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/noordoost/tuinwijk-oost/9328209/vereniging-van-eigenaars-adelaarstraat-100-en-100-bis-te-utrecht"
 },
-"9328226": {
-"naam": "Jolly-Fruits Nederland B.V.",
-"branche": "",
-"adres": "Gijsbrecht van Walenborchstraat 21, 3515BR Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/tuinwijk-west/9328226/jolly-fruits-nederland-b-v",
-"oid": "9328226",
-"lat": 52.10283611,
-"lon": 5.11801531,
-"buurt": "Tuinwijk-West",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/noordoost/tuinwijk-west/9328226/jolly-fruits-nederland-b-v"
-},
 "9327626": {
 "naam": "Vereniging van Eigenaars gebouw Willem van Noortstraat 148 en 150 in Utrecht",
 "branche": "",
@@ -12661,18 +12680,6 @@
 "buurt": "Tuinwijk-Oost",
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/noordoost/tuinwijk-oost/9327626/vereniging-van-eigenaars-gebouw-willem-van-noortstraat-148-en-150-in-utrecht"
-},
-"9327978": {
-"naam": "TCTVR MKA B.V.",
-"branche": "",
-"adres": "Zandhofsestraat 70, 3572GJ Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/noordoost/wittevrouwen/9327978/tctvr-mka-b-v",
-"oid": "9327978",
-"lat": 52.0985915,
-"lon": 5.13216787,
-"buurt": "Wittevrouwen",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/noordoost/wittevrouwen/9327978/tctvr-mka-b-v"
 },
 "9328167": {
 "naam": "Floor Paauw Advies",
@@ -12733,18 +12740,6 @@
 "buurt": "",
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/oost/schildersbuurt/9328289/start-with-access"
-},
-"9328251": {
-"naam": "Datadam AI B.V.",
-"branche": "",
-"adres": "Princetonlaan 6, 3584CB Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/oost/utrecht-science-park/9328251/datadam-ai-b-v",
-"oid": "9328251",
-"lat": 52.0886301,
-"lon": 5.16644977,
-"buurt": "Utrecht Science Park",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/oost/utrecht-science-park/9328251/datadam-ai-b-v"
 },
 "9327831": {
 "naam": "OLALA AU PAIR B.V.",
@@ -12902,18 +12897,6 @@
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/overvecht/wolga-en-donaudreef-en-omgeving/9328334/dlaha"
 },
-"9328147": {
-"naam": "Verona Development",
-"branche": "",
-"adres": "Camera Obscuradreef, 3561XK Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9328147/verona-development",
-"oid": "9328147",
-"lat": 52.10941036,
-"lon": 5.11537184,
-"buurt": "",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/overvecht/taag-en-rubicondreef-en-omgeving/9328147/verona-development"
-},
 "9328987": {
 "naam": "Yadine",
 "branche": "",
@@ -12986,18 +12969,6 @@
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/leidsche-rijn/het-zand-west/9328791/bblm-karakaya-holding-b-v"
 },
-"9328683": {
-"naam": "Brandmatchers B.V.",
-"branche": "",
-"adres": "Papendorpseweg 91, 3528BJ Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9328683/brandmatchers-b-v",
-"oid": "9328683",
-"lat": 52.06327779,
-"lon": 5.0869874,
-"buurt": "Bedrijvengebied Papendorp",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9328683/brandmatchers-b-v"
-},
 "9328452": {
 "naam": "JJ klus & horeca",
 "branche": "",
@@ -13057,30 +13028,6 @@
 "buurt": "Bedrijvengebied Papendorp",
 "eerst": "2026-12-08",
 "pad": "/bedrijven/utrecht/leidsche-rijn/bedrijvengebied-papendorp/9328332/another-other-b-v"
-},
-"9327794": {
-"naam": "Didi Group B.V.",
-"branche": "",
-"adres": "Ella Fitzgeraldplein 145, 3543EN Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/terwijde-oost/9327794/didi-group-b-v",
-"oid": "9327794",
-"lat": 52.10122917,
-"lon": 5.04575928,
-"buurt": "Terwijde-Oost",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/leidsche-rijn/terwijde-oost/9327794/didi-group-b-v"
-},
-"9327610": {
-"naam": "Perenlaantje B.V.",
-"branche": "",
-"adres": "Enghlaan 2, 3543BD Utrecht",
-"url": "https://www.oozo.nl/bedrijven/utrecht/leidsche-rijn/terwijde-west/9327610/perenlaantje-b-v",
-"oid": "9327610",
-"lat": 52.10272358,
-"lon": 5.03076004,
-"buurt": "Terwijde-West",
-"eerst": "2026-12-08",
-"pad": "/bedrijven/utrecht/leidsche-rijn/terwijde-west/9327610/perenlaantje-b-v"
 },
 "9327608": {
 "naam": "XY Fu beheer B.V.",
@@ -14415,6 +14362,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/rijnvliet/9335306/mathivel-b-v"
 }
 },
-"osm_datum": "2026-12-11",
-"bijgewerkt": "2026-12-13T22:28+01:00"
+"osm_datum": "2026-12-15",
+"bijgewerkt": "2026-12-15T02:35+01:00"
 }
