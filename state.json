@@ -228,18 +228,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-539333.html",
 "eerst": "2026-09-30"
 },
-"zaak:GU-Z2025-0019264": {
-"bron": "Gemeenteblad",
-"titel": "Ontwerpbesluit horecavergunning, 2e Polderweg 11, 3565MD Utrecht, GU-Z2025-0019264",
-"adres": "2e Polderweg 11, 3565MD Utrecht",
-"buurt": "Bedrijventerrein en omgeving",
-"lat": 52.12698761,
-"lon": 5.07821825,
-"fase": "verleend",
-"datum": "2025-12-17",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-552029.html",
-"eerst": "2025-12-17"
-},
 "zaak:GU-Z2026-0063987": {
 "bron": "Gemeenteblad",
 "titel": "Aanvraag voor Vergunning op grond van de Alcoholwet, Stichting Utrecht & Partners; paracommerciële instelling, Domplein 21, 3512JE Utrecht, GU-Z2026-0063987",
@@ -4994,8 +4982,8 @@
 "lon": 5.156669
 },
 "osm:n2630536077": {
-"n": "Sranang Yang",
-"s": "restaurant",
+"n": "Happie & Sappie",
+"s": "cafe",
 "a": "Zevenwouden 258A",
 "lat": 52.065024,
 "lon": 5.136449
@@ -15018,6 +15006,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9337488/meterinsight-b-v"
 }
 },
-"osm_datum": "2026-12-15",
-"bijgewerkt": "2026-12-17T13:58+01:00"
+"osm_datum": "2026-12-18",
+"bijgewerkt": "2026-12-18T13:39+01:00"
 }
