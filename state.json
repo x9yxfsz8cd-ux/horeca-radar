@@ -1603,6 +1603,18 @@
 "datum": "2026-12-15",
 "url": "https://www.openstreetmap.org/node/4583148464",
 "eerst": "2026-12-15"
+},
+"osm:osm:n2709755978": {
+"bron": "OpenStreetMap",
+"titel": "De Prediker · bar",
+"adres": "Predikherenstraat 9 Utrecht",
+"buurt": "",
+"lat": 52.094359,
+"lon": 5.118716,
+"fase": "open",
+"datum": "2026-12-23",
+"url": "https://www.openstreetmap.org/node/2709755978",
+"eerst": "2026-12-23"
 }
 },
 "gezien": {
@@ -5486,7 +5498,7 @@
 "lon": 5.13498
 },
 "osm:n2670765878": {
-"n": "Amicus",
+"n": "Vegan Sushi Bar",
 "s": "restaurant",
 "a": "Burgemeester Reigerstraat 29",
 "lat": 52.089729,
@@ -7059,6 +7071,13 @@
 "a": "Hardebollenstraat 9",
 "lat": 52.094923,
 "lon": 5.119514
+},
+"osm:n2709755978": {
+"n": "De Prediker",
+"s": "bar",
+"a": "Predikherenstraat 9",
+"lat": 52.094359,
+"lon": 5.118716
 },
 "osm:n2709755993": {
 "n": "'t Koffieboontje",
@@ -15006,6 +15025,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9337488/meterinsight-b-v"
 }
 },
-"osm_datum": "2026-12-18",
-"bijgewerkt": "2026-12-22T14:56+01:00"
+"osm_datum": "2026-12-23",
+"bijgewerkt": "2026-12-23T14:42+01:00"
 }
