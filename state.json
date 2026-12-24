@@ -1110,14 +1110,14 @@
 },
 "zaak:GU-Z2026-0051108": {
 "bron": "Gemeenteblad",
-"titel": "Aanvraag omgevingsvergunning, het afwijken van het omgevingsplan voor het vestigen van horeca D2, Oudegracht 54, 3511AS Utrecht, GU-Z2026-0051108",
+"titel": "Verleende Omgevingsvergunning, het vestigen van horeca D1, Oudegracht 54, 3511AS Utrecht, GU-Z2026-0051108",
 "adres": "Oudegracht 54A, 3511AS Utrecht",
 "buurt": "Breedstraat en Plompetorengracht en omgeving",
 "lat": 52.0948572,
 "lon": 5.11690191,
-"fase": "aanvraag",
-"datum": "2026-04-10",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2026-168808.html",
+"fase": "verleend",
+"datum": "2026-12-24",
+"url": "https://zoek.officielebekendmakingen.nl/gmb-2026-603844.html",
 "eerst": "2026-04-10"
 },
 "zaak:GU-Z2025-0006380": {
@@ -2253,7 +2253,8 @@
 "oozo:9337106": "2026-12-16",
 "oozo:9336808": "2026-12-16",
 "oozo:9336503": "2026-12-16",
-"oozo:9336283": "2026-12-16"
+"oozo:9336283": "2026-12-16",
+"gmb-2026-603844": "2026-12-24"
 },
 "osm": {
 "osm:n20986681": {
@@ -15026,5 +15027,5 @@
 }
 },
 "osm_datum": "2026-12-23",
-"bijgewerkt": "2026-12-23T14:42+01:00"
+"bijgewerkt": "2026-12-24T14:47+01:00"
 }
