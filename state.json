@@ -108,18 +108,6 @@
 "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-29071.html",
 "eerst": "2026-01-22"
 },
-"zaak:GU-Z2025-0020770": {
-"bron": "Gemeenteblad",
-"titel": "Afgehandelde horecavergunning, Restaurant Miyagi and Jones; wijziging terras, Handelskamerstraat 14, 3521HD Utrecht, GU-Z2025-0020770",
-"adres": "Handelskamerstraat 14, 3521HD Utrecht",
-"buurt": "Hoog-Catharijne NS en Jaarbeurs",
-"lat": 52.08675568,
-"lon": 5.10636751,
-"fase": "verleend",
-"datum": "2025-12-24",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2025-568960.html",
-"eerst": "2025-12-24"
-},
 "zaak:GU-Z2026-0043402": {
 "bron": "Gemeenteblad",
 "titel": "Aanvraag horecavergunning, Restaurant Happ's; wijziging terras, Oudegracht aan de Werf 73 in Utrecht, GU-Z2026-0043402",
@@ -1615,6 +1603,18 @@
 "datum": "2026-12-23",
 "url": "https://www.openstreetmap.org/node/2709755978",
 "eerst": "2026-12-23"
+},
+"osm:osm:n2701983010": {
+"bron": "OpenStreetMap",
+"titel": "Nino & Rosa · café",
+"adres": "Kievitstraat 2 Utrecht",
+"buurt": "",
+"lat": 52.097859,
+"lon": 5.120647,
+"fase": "open",
+"datum": "2026-12-25",
+"url": "https://www.openstreetmap.org/node/2701983010",
+"eerst": "2026-12-25"
 }
 },
 "gezien": {
@@ -3455,7 +3455,7 @@
 "lon": 5.144539
 },
 "osm:n925297725": {
-"n": "Bakkerij Neplenbroek",
+"n": "Neplenbroek",
 "s": "bakery",
 "a": "Hasebroekstraat 1",
 "lat": 52.093865,
@@ -6120,6 +6120,13 @@
 "a": "Willem van Noortstraat 186",
 "lat": 52.102119,
 "lon": 5.122294
+},
+"osm:n2701983010": {
+"n": "Nino & Rosa",
+"s": "cafe",
+"a": "Kievitstraat 2",
+"lat": 52.097859,
+"lon": 5.120647
 },
 "osm:n2701983358": {
 "n": "Bakker Roel",
@@ -8845,7 +8852,7 @@
 "lon": 5.044941
 },
 "osm:n3585910568": {
-"n": "Bakkerij Neplenbroek",
+"n": "Neplenbroek",
 "s": "bakery",
 "a": "Ella Fitzgeraldplein 14",
 "lat": 52.101583,
@@ -9888,7 +9895,7 @@
 "lon": 5.135787
 },
 "osm:n8626716194": {
-"n": "Bakkerij Neplenbroek",
+"n": "Neplenbroek",
 "s": "bakery",
 "a": "Troosterhof 31",
 "lat": 52.106888,
@@ -15026,6 +15033,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9337488/meterinsight-b-v"
 }
 },
-"osm_datum": "2026-12-23",
-"bijgewerkt": "2026-12-24T14:47+01:00"
+"osm_datum": "2026-12-25",
+"bijgewerkt": "2026-12-25T14:40+01:00"
 }
