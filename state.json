@@ -218,14 +218,14 @@
 },
 "zaak:GU-Z2026-0063987": {
 "bron": "Gemeenteblad",
-"titel": "Aanvraag voor Vergunning op grond van de Alcoholwet, Stichting Utrecht & Partners; paracommerciële instelling, Domplein 21, 3512JE Utrecht, GU-Z2026-0063987",
+"titel": "Afgehandelde horecavergunning, Stichting Utrecht & Partners; paracomerciele horeca bij een culturele instelling, Domplein 21, 3512JE Utrecht, GU-Z2026-0063987",
 "adres": "Domplein 21A, 3512JE Utrecht",
 "buurt": "Domplein, Neude, Janskerkhof",
 "lat": 52.09053839,
 "lon": 5.1214838,
-"fase": "aanvraag",
-"datum": "2026-08-24",
-"url": "https://zoek.officielebekendmakingen.nl/gmb-2026-397690.html",
+"fase": "verleend",
+"datum": "2026-12-28",
+"url": "https://zoek.officielebekendmakingen.nl/gmb-2026-607444.html",
 "eerst": "2026-11-02"
 },
 "zaak:GU-Z2025-0024351": {
@@ -2254,7 +2254,8 @@
 "oozo:9336808": "2026-12-16",
 "oozo:9336503": "2026-12-16",
 "oozo:9336283": "2026-12-16",
-"gmb-2026-603844": "2026-12-24"
+"gmb-2026-603844": "2026-12-24",
+"gmb-2026-607444": "2026-12-28"
 },
 "osm": {
 "osm:n20986681": {
@@ -3217,8 +3218,8 @@
 "lon": 5.118128
 },
 "osm:n874402068": {
-"n": "Hop & Stork",
-"s": "cafe",
+"n": "Brew & Bake",
+"s": "pastry",
 "a": "Lijnmarkt 1",
 "lat": 52.090229,
 "lon": 5.12
@@ -5787,7 +5788,7 @@
 },
 "osm:n2679526087": {
 "n": "Shokudo",
-"s": "fast_food",
+"s": "restaurant",
 "a": "Kleinesingel 41",
 "lat": 52.098029,
 "lon": 5.129088
@@ -15033,6 +15034,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9337488/meterinsight-b-v"
 }
 },
-"osm_datum": "2026-12-25",
-"bijgewerkt": "2026-12-27T14:13+01:00"
+"osm_datum": "2026-12-28",
+"bijgewerkt": "2026-12-28T17:30+01:00"
 }
