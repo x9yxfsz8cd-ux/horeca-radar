@@ -4582,13 +4582,6 @@
 "lat": 52.092503,
 "lon": 5.122193
 },
-"osm:n2309802015": {
-"n": "Poké Perfect",
-"s": "restaurant",
-"a": "Korte Jansstraat 17",
-"lat": 52.092672,
-"lon": 5.122088
-},
 "osm:n2309802016": {
 "n": "The Smooth Brothers",
 "s": "fast_food",
@@ -9405,13 +9398,6 @@
 "lat": 52.08697,
 "lon": 5.132206
 },
-"osm:n5590870968": {
-"n": "Vapiano",
-"s": "restaurant",
-"a": "Stationsplein 4",
-"lat": 52.090257,
-"lon": 5.110432
-},
 "osm:n5590870969": {
 "n": "Manneken Pis",
 "s": "fast_food",
@@ -9453,13 +9439,6 @@
 "a": "Stationsplein 8",
 "lat": 52.090261,
 "lon": 5.110533
-},
-"osm:n5595817773": {
-"n": "The Döner Company",
-"s": "fast_food",
-"a": "",
-"lat": 52.090304,
-"lon": 5.110512
 },
 "osm:n5605120261": {
 "n": "Grand Café",
@@ -15034,6 +15013,6 @@
 "pad": "/bedrijven/utrecht/leidsche-rijn/leidsche-rijn-centrum/9337488/meterinsight-b-v"
 }
 },
-"osm_datum": "2026-12-28",
-"bijgewerkt": "2026-12-30T15:15+01:00"
+"osm_datum": "2026-12-31",
+"bijgewerkt": "2026-12-31T15:27+01:00"
 }
